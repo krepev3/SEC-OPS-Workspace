@@ -1,0 +1,82 @@
+name: secops-guacamole
+
+services:
+  schema-init:
+    image: guacamole/guacamole:1.6.0
+    entrypoint: ["/bin/true"]
+    volumes:
+      - guacamole-schema:/opt/guacamole/extensions/guacamole-auth-jdbc/postgresql/schema
+    restart: "no"
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: guacamole
+      POSTGRES_USER: guacamole
+      POSTGRES_PASSWORD_FILE: /run/secrets/guacamole-db-password
+    secrets:
+      - guacamole-db-password
+    volumes:
+      - guacamole-database:/var/lib/postgresql/data
+      - guacamole-schema:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guacamole -d guacamole"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    depends_on:
+      schema-init:
+        condition: service_completed_successfully
+
+  guacd:
+    image: guacamole/guacd:1.6.0
+    environment:
+      LOG_LEVEL: info
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 4822 || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  guacamole:
+    image: guacamole/guacamole:1.6.0
+    environment:
+      GUACD_HOSTNAME: guacd
+      GUACD_PORT: "4822"
+      POSTGRESQL_ENABLED: "true"
+      POSTGRESQL_HOSTNAME: postgres
+      POSTGRESQL_PORT: "5432"
+      POSTGRESQL_DATABASE: guacamole
+      POSTGRESQL_USERNAME: guacamole
+      POSTGRESQL_PASSWORD_FILE: /run/secrets/guacamole-db-password
+      WEBAPP_CONTEXT: guacamole
+      BAN_ENABLED: "true"
+    secrets:
+      - guacamole-db-password
+    ports:
+      - "127.0.0.1:8888:8080"
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      guacd:
+        condition: service_started
+
+volumes:
+  guacamole-database:
+  guacamole-schema:
+
+secrets:
+  guacamole-db-password:
+    file: .db_password
+

@@ -1,0 +1,32 @@
+[Unit]
+Description=SEC OPS fixed-purpose Blue shell control helper
+After=ttyd.service
+Before=security-console.service
+
+[Service]
+Type=simple
+User=root
+Group=sda06
+RuntimeDirectory=secops-shell-control
+RuntimeDirectoryMode=0750
+ExecStart=/usr/bin/python3 /usr/local/libexec/secops-blue-control.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictAddressFamilies=AF_UNIX
+ReadWritePaths=/run/secops-shell-control
+UMask=0007
+
+[Install]
+WantedBy=multi-user.target

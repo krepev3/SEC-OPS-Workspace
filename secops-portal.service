@@ -1,0 +1,20 @@
+[Unit]
+Description=SEC//OPS portable portal and terminal workspaces
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=kreczlyxt
+Group=kreczlyxt
+WorkingDirectory=/home/kreczlyxt/Documents/SEC⁄⁄OPS
+ExecStart=/home/kreczlyxt/Documents/SEC⁄⁄OPS/start-secops.sh 127.0.0.1 8080 --blue-base-path=/terminal/blue --red-base-path=/terminal/red --guacamole-url=/guacamole/
+Restart=always
+RestartSec=3
+KillMode=control-group
+TimeoutStopSec=10
+Environment=PYTHONUNBUFFERED=1
+SyslogIdentifier=secops-portal
+
+[Install]
+WantedBy=multi-user.target

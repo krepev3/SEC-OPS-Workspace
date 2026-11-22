@@ -1,0 +1,28 @@
+# Local credentials and agent settings
+/.agents/
+/.aws/
+/.codex/
+.env
+.env.*
+!.env.example
+!.env.sample
+.db_password
+*.key
+*.pem
+*.p12
+*.pfx
+/certs/
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated backups, logs, and temporary files
+secops-portal-backup-*.zip
+.secops-backup-*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
