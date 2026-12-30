@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Find the right platform for asset visibility, threat research, exposure management, and security operations." />
+    <title>Tool directory | SEC//OPS</title>
+    <link rel="stylesheet" href="styles.css?v=20261211-organization" />
+    <link rel="stylesheet" href="portal.css?v=20261222-login" />
+    <script src="app.js?v=20261222-login" defer></script>
+    <script src="catalog.js?v=20261214-honeypot" defer></script>
+    <script src="tools.js?v=20261213-maintenance" defer></script>
+  </head>
+  <body class="portal-page" data-portal-page="tools">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="console-shell">
+      <aside class="sidebar" data-portal-sidebar aria-label="Main navigation"></aside>
+      <main class="console-main" id="main-content">
+        <header class="topbar" data-portal-header></header>
+        <section class="page-heading" aria-labelledby="page-title">
+          <div><p class="page-eyebrow">Platforms & resources</p><h1 id="page-title">Tool directory</h1><p class="page-description">Find the right platform for asset visibility, threat research, exposure management, and security operations.</p></div>
+
+        </section>
+        <p class="portal-feedback" id="launcher-status" role="status" aria-live="polite" data-state="ready" hidden><span class="launcher-status__message"></span></p>
+        <section class="portal-section directory-controls" aria-label="Find a tool">
+          <div class="directory-search-row"><label class="directory-search"><span>Search tools</span><input id="tool-search" type="search" placeholder="Search a tool, product, or capability…" autocomplete="off" data-tool-search /></label><label class="directory-access"><span>Access type</span><select data-tool-access aria-label="Filter tools by access type"><option value="">All access types</option><option>Internal</option><option>Public</option><option>Cloud</option><option>Workspace</option><option>SEC//OPS</option></select></label><button class="portal-button" type="button" data-tool-reset>Reset filters</button></div>
+          <div class="directory-categories" role="group" aria-label="Filter tools by function" data-tool-categories></div>
+          <p class="directory-result-count" role="status" aria-live="polite" data-tool-result-count></p>
+          <div class="directory-links-status" data-tool-links-status data-state="loading"><p role="status" aria-live="polite" data-tool-links-message>Loading saved tool links…</p><button class="portal-button" type="button" data-tool-links-retry hidden>Retry loading links</button></div>
+        </section>
+        <div data-tool-sections></div>
+        <div class="portal-section directory-empty" data-tool-empty hidden><h2>No tools match your filters</h2><p>Try a different name, capability, or access type.</p><button class="portal-button" type="button" data-tool-reset>Reset filters</button></div>
+        <footer class="portal-footer" data-portal-footer></footer>
+        <noscript><p class="portal-section">Enable JavaScript to use live status, tool search, and interactive workspaces. <a href="/">Overview</a> · <a href="/tools.html">Tool directory</a> · <a href="/threat-intelligence.html">Threat intelligence</a> · <a href="/vulnerability-intelligence.html">Vulnerability intelligence</a> · <a href="/monthly-intelligence.html">Monthly intelligence</a></p></noscript>
+      </main>
+    </div>
+  </body>
+</html>

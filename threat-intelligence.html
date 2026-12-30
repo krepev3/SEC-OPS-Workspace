@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Investigate threat activity, follow ransomware reporting, and reference adversary techniques and defenses." />
+    <title>Threat intelligence | SEC//OPS</title>
+    <link rel="stylesheet" href="styles.css?v=20261211-organization" />
+    <link rel="stylesheet" href="portal.css?v=20261222-login" />
+    <script src="app.js?v=20261222-login" defer></script>
+    <script src="catalog.js?v=20261214-honeypot" defer></script>
+    <script src="tools.js?v=20261213-maintenance" defer></script>
+    <script src="threat-intel.js?v=20261213-ransom-daily" defer></script>
+    <script src="ransomware-intel.js?v=20261213-deepdarkcti" defer></script>
+    <script src="actor-activity.js?v=20261213-actor-activity-2" defer></script>
+  <link rel="stylesheet" href="headline-search.css?v=20261213-headlines-3" />
+<script src="headline-search.js?v=20261213-headlines-3" defer></script>
+<link rel="stylesheet" href="indicator-lookup.css?v=20261213-vt" />
+<script src="indicator-lookup.js?v=20261213-vt" defer></script>
+</head>
+  <body class="portal-page" data-portal-page="threat-intelligence">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="console-shell">
+      <aside class="sidebar" data-portal-sidebar aria-label="Main navigation"></aside>
+      <main class="console-main" id="main-content">
+        <header class="topbar" data-portal-header></header>
+        <section class="page-heading" aria-labelledby="page-title">
+          <div><p class="page-eyebrow">Research &amp; investigation</p><h1 id="page-title">Threat intelligence</h1><p class="page-description">Monitor public threat reporting, research APT and threat group TTPs, and investigate the vulnerabilities and technologies mentioned.</p></div>
+          <a class="portal-button" href="/osint.html">Open OSINT workspace</a>
+        </section>
+        <p class="portal-feedback" id="launcher-status" role="status" aria-live="polite" data-state="ready" hidden><span class="launcher-status__message"></span></p>
+<section class="portal-section headline-search-launch" id="headline-search" aria-labelledby="headline-search-title" data-headline-root>
+  <div><p class="page-eyebrow">Search across public intelligence</p><h2 id="headline-search-title">Headline &amp; topic search</h2><p>Consolidate news, related CVEs, KEV status, and vendor advisories in one view.</p></div>
+  <form data-headline-launch-form><label for="headline-query">Headline, campaign, product, or CVE</label><div class="headline-query-row"><input id="headline-query" type="search" maxlength="160" required autocomplete="off" placeholder="PHP2Shell, Log4Shell, FortiGate…" data-headline-query /><button class="portal-button portal-button--primary" type="submit">Search intelligence</button></div></form>
+  <p class="headline-help">Public sources only · Search results open in a popup · Source links and match reasons included</p>
+</section>
+        <nav class="portal-section threat-section-nav threat-workspace-nav" aria-label="Threat intelligence workspace"><a href="#headline-search">Headline search</a><a href="#indicator-lookup">Indicator lookup</a><a href="#daily-briefing">Daily briefing</a><a href="#actor-activity">Actor activity</a><a href="#ransomware-tracker">Ransomware tracker</a><a href="#threat-activity">Activity reporting</a><a href="#threat-groups">Group profiles &amp; TTPs</a><a href="#threat-tools">Tools &amp; references</a></nav>
+        <section class="portal-section indicator-lookup" id="indicator-lookup" aria-labelledby="indicator-title" data-indicator-root><div class="section-title"><div><p class="page-eyebrow">Investigate an indicator</p><h2 id="indicator-title">Indicator lookup</h2></div><span class="indicator-provider">VirusTotal</span></div><p class="indicator-intro">Review an existing VirusTotal report for a URL, domain, public IP address, or file hash. Results open in a popup with engine findings and the last analysis date.</p><p class="indicator-status" data-indicator-provider-status>Checking VirusTotal integration…</p><form data-indicator-form><div class="indicator-query-row"><label><span>Indicator type</span><select data-indicator-type><option value="url">URL</option><option value="domain">Domain</option><option value="ip">Public IP address</option><option value="hash">File hash</option></select></label><label class="indicator-query"><span data-indicator-label>URL to look up</span><input type="text" required maxlength="2048" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://example.com/path" aria-describedby="indicator-sharing" data-indicator-query /></label><button class="portal-button portal-button--primary" type="submit" disabled data-indicator-submit>Look up indicator</button></div><p class="indicator-help" id="indicator-sharing">Only the submitted indicator is sent to VirusTotal. VirusTotal may retain or scan queried indicators and share them with its community; use public indicators without personal data or confidential tokens. SEC//OPS does not upload files or submit rescan requests.</p><p class="indicator-message" role="status" aria-live="polite" data-indicator-message></p></form><div class="indicator-footer"><a class="text-link" href="/maintenance.html#integrations">Configure VirusTotal in administrator Maintenance</a><details class="indicator-coverage"><summary>Coverage &amp; API use</summary><p>Engine labels can differ and reports can be outdated. Zero detections or a missing report do not establish safety. File lookup accepts MD5, SHA-1 or SHA-256; it does not upload file contents. A five-minute memory cache reduces repeated requests, with at least 16 seconds between new provider requests.</p><p>Use an API key licensed for your workflow. VirusTotal restricts public API use in commercial products and business workflows that do not contribute new files.</p><a class="text-link" href="https://docs.virustotal.com/reference/public-vs-premium-api" target="_blank" rel="noopener noreferrer">VirusTotal API terms</a></details></div></section>
+        <section class="portal-section daily-briefing" id="daily-briefing" aria-labelledby="daily-briefing-title" data-ransom-root>
+          <div class="section-title"><div><p class="page-eyebrow">Your daily intelligence view · MYT</p><h2 id="daily-briefing-title">Daily threat briefing</h2></div><button class="portal-button" type="button" data-ransom-refresh>Refresh trackers ↻</button></div>
+          <p class="threat-monitor__intro">Review the latest 24 hours of collected threat reporting and ransomware claims. Daily history is saved automatically while SEC//OPS runs.</p>
+          <div class="daily-briefing__bar"><label><span>Briefing date</span><select data-ransom-day aria-label="Select daily briefing"></select></label><p class="threat-monitor__status" role="status" aria-live="polite" data-ransom-status>Loading daily intelligence…</p></div>
+          <p class="threat-detail-note" data-ransom-window></p>
+          <div class="threat-metrics daily-metrics" data-ransom-daily-metrics></div>
+          <div class="daily-briefing__lists"><div><h3>Reporting in this briefing</h3><div data-ransom-headlines></div></div><div><h3>Groups with claim posts in this briefing</h3><div data-ransom-top-groups></div></div></div>
+          <p class="threat-detail-note" data-ransom-daily-note>Counts reflect collected source data. Claims are not independently confirmed incidents; an absent post does not establish inactivity.</p>
+        </section>
+        <section class="portal-section actor-activity" id="actor-activity" aria-labelledby="actor-activity-title" data-activity-root>
+          <div class="section-title"><div><p class="page-eyebrow">Observed in public sources</p><h2 id="actor-activity-title">Threat actor activity</h2></div><button class="portal-button" type="button" data-activity-refresh>Update chart ↻</button></div>
+          <p class="threat-monitor__intro">See which actor names appear in collected ransomware claims and threat reports. Select a slice to inspect the public observations behind it.</p>
+          <div class="activity-controls"><label><span>Reporting window</span><select data-activity-days><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 365 days</option></select></label><label><span>Chart measure</span><select data-activity-measure><option value="claims">Ransomware claim posts</option><option value="reports">Actor names in threat reports</option><option value="attempt_reports">Actor names in attempt-related reports</option></select></label></div>
+          <p class="threat-monitor__status" role="status" aria-live="polite" data-activity-status>Loading public actor observations…</p>
+          <div class="threat-metrics activity-metrics" data-activity-metrics></div>
+          <div class="activity-panel"><div class="activity-visual"><h3 data-activity-chart-title>Public claim posts by actor name</h3><div class="activity-chart" data-activity-chart></div><p class="activity-tooltip" role="status" aria-live="polite" data-activity-tooltip>Hover or focus a slice for its share. Select it for sources.</p></div><div class="activity-breakdown"><p class="page-eyebrow">Share of selected observations</p><div class="activity-legend" data-activity-legend></div><p class="threat-detail-note" data-activity-chart-note></p></div></div>
+          <p class="threat-detail-note" data-activity-window></p>
+          <details class="threat-coverage activity-details"><summary>Actor counts &amp; supporting sources</summary><label class="threat-actor-search"><span>Find an observed actor name</span><input type="search" placeholder="Search names in this window…" data-activity-search /></label><p class="threat-result-count" data-activity-result></p><div class="activity-table-wrap"><table class="activity-table"><caption>Counts in the selected window; select an actor for sources matching the chart measure.</caption><thead><tr><th scope="col">Actor name</th><th scope="col">Claim posts</th><th scope="col">Report matches</th><th scope="col">Attempt-related report matches</th></tr></thead><tbody data-activity-rows></tbody></table></div><div class="threat-pagination"><button class="portal-button" type="button" data-activity-prev>← Previous</button><span data-activity-page></span><button class="portal-button" type="button" data-activity-next>Next →</button></div></details>
+          <details class="threat-coverage"><summary>How these counts are calculated</summary><p>Only dated reports and claim posts count as observations. Catalogue presence and ONLINE/OFFLINE labels do not establish activity. Reports can name multiple actors; news charts count each distinct name once per report. Known aliases within a matched ATT&amp;CK profile are consolidated; other aliases may remain separate.</p><p>Attempt-related reports contain attempt wording in the available feed text, which can include background or negated statements. These counts do not measure actual attack attempts. Public claims are not independently confirmed incidents. Coverage is limited to collected public sources; dates are publication or discovery dates.</p><p data-activity-coverage></p><p data-activity-sources></p></details>
+        </section>
+        <section class="portal-section ransomware-tracker" id="ransomware-tracker" aria-labelledby="ransomware-tracker-title">
+          <div class="section-title"><div><p class="page-eyebrow">Public ransomware &amp; extortion coverage</p><h2 id="ransomware-tracker-title">Ransomware catalogue &amp; claim tracker</h2></div><a class="text-link" href="https://www.ransomlook.io/about" target="_blank" rel="noopener noreferrer">About RansomLook ↗</a></div>
+          <p class="threat-monitor__intro">Browse tracked group names and ransomware family records separately. Catalogue presence is not proof that a gang is active; aliases and variants may remain separate entries. Public sources cannot provide complete visibility into every gang or incident.</p>
+          <div class="threat-metrics" data-ransom-metrics></div>
+          <div class="ransom-tabs" role="group" aria-label="Ransomware catalogue view"><button class="portal-button" type="button" aria-pressed="true" data-ransom-tab="groups">Groups &amp; extortion names</button><button class="portal-button" type="button" aria-pressed="false" data-ransom-tab="families">Ransomware families</button></div>
+          <div class="threat-filters ransom-filters"><label class="threat-filters__search"><span>Search catalogue</span><input type="search" placeholder="Group or family name, alias, or reference…" data-ransom-search /></label><label><span>Catalogue coverage</span><select data-ransom-catalogue><option value="">All catalogue entries</option><option value="current">Current RansomLook catalogue</option><option value="deepdark">Listed by deepdarkCTI</option><option value="archive">Historical archive only</option><option value="observed">With claim posts in selected window</option></select></label></div>
+          <p class="threat-result-count" role="status" aria-live="polite" data-ransom-result></p><div class="threat-actor-grid" data-ransom-cards></div>
+          <div class="threat-pagination"><button class="portal-button" type="button" data-ransom-prev>← Previous</button><span data-ransom-page></span><button class="portal-button" type="button" data-ransom-next>Next →</button></div>
+          <div class="section-title ransomware-claims-heading"><div><h3 id="ransomware-claims-title">Public claim posts</h3><p class="threat-detail-note">These are tracker observations of operator claims, not victim-confirmed breaches or incident dates. Company names and post titles may be inaccurate.</p></div></div>
+          <div class="threat-filters"><label class="threat-filters__search"><span>Search claim titles</span><input type="search" placeholder="Organisation, post title, or group…" data-ransom-claim-search /></label><label><span>Discovery window</span><select data-ransom-days><option value="1">24 hours</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">365 days</option></select></label><label><span>Claiming group</span><select data-ransom-group><option value="">All groups</option></select></label><button class="portal-button" type="button" data-ransom-reset>Reset tracker filters</button></div>
+          <p class="threat-result-count" role="status" data-ransom-claim-count></p><div class="ransom-claim-list" data-ransom-claims></div>
+          <div class="threat-pagination"><button class="portal-button" type="button" data-ransom-claim-prev>← Previous</button><span data-ransom-claim-page></span><button class="portal-button" type="button" data-ransom-claim-next>Next →</button></div>
+          <details class="threat-coverage"><summary>Tracker source status &amp; coverage</summary><p>Current catalogue and claim metadata: RansomLook (CC BY 4.0). Curated ransomware reference: deepdarkCTI. Family reference: MISP ransomware galaxy. Historical catalogue: archived Ransomwatch. Reference catalogues update daily; claims are checked about every 15 minutes. Initial claim history is source-limited; retained observations grow while the portal runs. Ransomwatch is historical reference data, not a current activity feed. deepdarkCTI ONLINE/OFFLINE labels describe publisher listings and do not prove gang activity. Only public post metadata are retained.</p><p>deepdarkCTI references: <a class="text-link" href="https://github.com/fastfire/deepdarkCTI" target="_blank" rel="noopener noreferrer">Repository ↗</a> · <a class="text-link" href="https://github.com/fastfire/deepdarkCTI/blob/main/forum.md" target="_blank" rel="noopener noreferrer">Forums ↗</a> · <a class="text-link" href="https://github.com/fastfire/deepdarkCTI/blob/main/telegram_threat_actors.md" target="_blank" rel="noopener noreferrer">Threat-actor channels ↗</a> · <a class="text-link" href="https://github.com/fastfire/deepdarkCTI/blob/main/cve_most_exploited.md" target="_blank" rel="noopener noreferrer">CVE references ↗</a></p><div data-ransom-sources></div><p data-ransom-warnings></p></details>
+        </section>
+        <section class="portal-section threat-monitor" id="threat-activity" aria-labelledby="threat-activity-title" data-threat-monitor>
+          <div class="section-title"><div><p class="page-eyebrow">Global public reporting</p><h2 id="threat-activity-title">APT &amp; threat activity</h2></div><button class="portal-button" type="button" data-threat-refresh>Refresh intelligence ↻</button></div>
+          <p class="threat-monitor__intro">Follow reported activity by APTs, cybercrime groups, and other threat actors. Review the names, CVEs, technologies, and behaviors mentioned in each report.</p>
+          <p class="threat-monitor__status" role="status" aria-live="polite" data-threat-status>Loading public threat intelligence…</p>
+          <div class="threat-metrics" data-threat-metrics></div>
+          <div class="threat-filters">
+            <label class="threat-filters__search"><span>Search reports</span><input type="search" placeholder="Group, CVE, product, region, or headline…" data-threat-search /></label>
+            <label><span>Published within</span><select data-threat-days><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">365 days</option></select></label>
+            <label><span>Group name match</span><select data-threat-actor-filter><option value="">All reports</option></select></label>
+            <label><span>Region mentioned</span><select data-threat-region><option value="">All regions</option><option>Americas</option><option>Europe</option><option>Asia-Pacific</option><option>Middle East</option><option>Africa</option><option value="unknown">Not specified</option></select></label>
+            <label><span>Technology mentioned</span><select data-threat-product><option value="">All technologies</option></select></label>
+            <label><span>Publisher</span><select data-threat-source><option value="">All publishers</option></select></label>
+            <button class="portal-button" type="button" data-threat-reset>Reset filters</button>
+          </div>
+          <p class="threat-result-count" role="status" aria-live="polite" data-threat-result-count></p>
+          <div class="threat-stories" data-threat-stories></div>
+          <div class="threat-pagination"><button class="portal-button" type="button" data-threat-previous>← Previous</button><span data-threat-page></span><button class="portal-button" type="button" data-threat-next>Next →</button></div>
+          <details class="threat-coverage"><summary>Source status &amp; coverage</summary><p>Global scope, using selected English-language public feeds. Coverage reflects what publishers supply and grows as reports are collected. Publication dates may differ from incident dates. Names, regions, products, and behavior keywords are feed-text mentions; they do not establish attribution, attack origin, or a specific actor-to-CVE link.</p><div data-threat-sources></div><p data-threat-warnings></p></details>
+        </section>
+        <section class="portal-section threat-actors" id="threat-groups" aria-labelledby="threat-groups-title">
+          <div class="section-title"><div><p class="page-eyebrow">Documented adversary knowledge</p><h2 id="threat-groups-title">APT &amp; threat group profiles</h2></div><a class="text-link" href="https://attack.mitre.org/groups/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK ↗</a></div>
+          <p class="threat-monitor__intro">Search documented groups and aliases, then open a profile for historical TTPs, referenced platforms, tools, malware, and related reporting. ATT&amp;CK profiles do not cover every actor or prove current activity.</p>
+          <label class="threat-actor-search"><span>Find a group or alias</span><input type="search" placeholder="APT28, Lazarus, Volt Typhoon, FIN7…" data-threat-actor-search /></label>
+          <p class="threat-result-count" role="status" data-threat-actor-count></p>
+          <div class="threat-actor-grid" data-threat-actors></div>
+          <button class="portal-button" type="button" data-threat-more-actors hidden>Show more groups</button>
+        </section>
+        <section class="portal-section threat-overview" id="threat-tools" aria-label="Threat intelligence resources">
+          <div class="threat-overview__summary"><p><strong data-threat-total>6</strong> tools &amp; resources</p><span>Organized into three research areas</span></div>
+          <nav class="threat-section-nav" aria-label="Threat intelligence sections">
+            <a href="#investigation"><span>01</span> Investigation</a>
+            <a href="#ransomware"><span>02</span> Ransomware &amp; dark web</a>
+            <a href="#techniques"><span>03</span> Techniques &amp; defenses</a>
+          </nav>
+          <div class="directory-links-status" data-tool-links-status data-state="loading"><p role="status" aria-live="polite" data-tool-links-message>Loading saved tool links…</p><button class="portal-button" type="button" data-tool-links-retry hidden>Retry loading links</button></div>
+        </section>
+        <section class="portal-section threat-section" id="investigation" aria-labelledby="investigation-title">
+          <div class="threat-section__heading"><span class="threat-section__number" aria-hidden="true">01</span><div><h2 id="investigation-title">Investigation &amp; internet activity</h2><p>Start a structured intelligence scan or explore global scanning activity.</p></div></div>
+          <div class="directory-grid" data-threat-tools="virustotal-reports,spiderfoot-cti,threat-map-greynoise"></div>
+        </section>
+        <section class="portal-section threat-section" id="ransomware" aria-labelledby="ransomware-title">
+          <div class="threat-section__heading"><span class="threat-section__number" aria-hidden="true">02</span><div><h2 id="ransomware-title">Ransomware &amp; dark web</h2><p>Review ransomware reporting, leak activity, and indexed research resources.</p></div></div>
+          <div class="directory-grid" data-threat-tools="ransomware-live,darkweb-resource"></div>
+        </section>
+        <section class="portal-section threat-section" id="techniques" aria-labelledby="techniques-title">
+          <div class="threat-section__heading"><span class="threat-section__number" aria-hidden="true">03</span><div><h2 id="techniques-title">Adversary techniques &amp; defenses</h2><p>Reference adversary behavior and defensive techniques during an investigation.</p></div></div>
+          <div class="directory-grid" data-threat-tools="mitre-attack,mitre-d3fend"></div>
+        </section>
+        <section class="portal-section threat-related" aria-labelledby="threat-related-title"><div><h2 id="threat-related-title">Investigating a vulnerability?</h2><p>Continue with CVE research or monthly vulnerability intelligence.</p></div><div><a class="portal-button" href="/vulnerability-intelligence.html#cve-lookup">CVE lookup →</a><a class="portal-button" href="/monthly-intelligence.html">Monthly intelligence →</a></div></section>
+        <footer class="portal-footer" data-portal-footer></footer>
+        <noscript><p class="portal-section">Enable JavaScript to load the saved tool addresses and URL editor. <a href="/tools.html">Tool directory</a> · <a href="/vulnerability-intelligence.html">Vulnerability intelligence</a></p></noscript>
+      </main>
+    </div>
+    <dialog class="intel-dialog activity-dialog" aria-labelledby="activity-detail-title" data-activity-dialog>
+      <div class="intel-dialog__heading"><div><p class="page-eyebrow">Public observation sources</p><h2 id="activity-detail-title" tabindex="-1" data-activity-detail-title>Actor activity</h2></div><button class="portal-button intel-close" type="button" data-activity-close>Close <span aria-hidden="true">×</span></button></div><div class="intel-dialog__body" data-activity-detail-body></div>
+    </dialog>
+    <dialog class="intel-dialog ransomware-dialog" aria-labelledby="ransom-detail-title" data-ransom-dialog>
+      <div class="intel-dialog__heading"><div><p class="page-eyebrow" data-ransom-detail-kind>Ransomware reference</p><h2 id="ransom-detail-title" tabindex="-1" data-ransom-detail-title>Catalogue details</h2></div><button class="portal-button intel-close" type="button" data-ransom-close>Close <span aria-hidden="true">×</span></button></div><div class="intel-dialog__body" data-ransom-detail-body></div>
+    </dialog>
+    <dialog class="intel-dialog threat-intel-dialog" aria-labelledby="threat-detail-title" data-threat-dialog>
+      <div class="intel-dialog__heading"><div><p class="page-eyebrow" data-threat-detail-kind>Threat intelligence</p><h2 id="threat-detail-title" tabindex="-1" data-threat-detail-title>Intelligence details</h2></div><button class="portal-button intel-close" type="button" data-threat-close>Close <span aria-hidden="true">×</span></button></div>
+      <div class="intel-dialog__body" data-threat-detail-body></div>
+    </dialog>
+  <dialog class="intel-dialog headline-dialog" aria-labelledby="headline-dialog-title" data-headline-dialog>
+  <div class="intel-dialog__heading"><div><p class="page-eyebrow">Threat &amp; vulnerability intelligence</p><h2 id="headline-dialog-title" tabindex="-1" data-headline-title>Consolidated search</h2></div><button class="portal-button intel-close" type="button" data-headline-close>Close <span aria-hidden="true">×</span></button></div>
+  <div class="intel-dialog__body"><form class="headline-dialog-search" data-headline-form><label for="headline-dialog-query">Search public intelligence</label><div class="headline-query-row"><input id="headline-dialog-query" type="search" maxlength="160" required autocomplete="off" data-headline-dialog-query /><button class="portal-button portal-button--primary" type="submit">Search</button><button class="portal-button" type="button" data-headline-refresh>Refresh sources</button></div></form>
+  <p class="headline-status" role="status" aria-live="polite" data-headline-status></p><div class="headline-metrics" data-headline-metrics></div><p class="headline-summary" data-headline-summary></p><div class="headline-products" data-headline-products></div>
+  <div class="headline-filters" role="group" aria-label="Search result type"><button class="portal-button" type="button" data-headline-filter="all" aria-pressed="true">All results</button><button class="portal-button" type="button" data-headline-filter="news" aria-pressed="false">News</button><button class="portal-button" type="button" data-headline-filter="cve" aria-pressed="false">CVEs</button><button class="portal-button" type="button" data-headline-filter="kev" aria-pressed="false">KEV matches</button><button class="portal-button" type="button" data-headline-filter="advisory" aria-pressed="false">Vendor advisories</button></div>
+  <p class="headline-help" data-headline-result-count></p><div class="headline-results" data-headline-results></div><div class="headline-pagination"><button class="portal-button" type="button" data-headline-prev>Previous</button><span data-headline-page></span><button class="portal-button" type="button" data-headline-next>Next</button></div>
+  <details class="headline-coverage"><summary>Sources, collection dates &amp; search coverage</summary><p data-headline-notice></p><div data-headline-sources></div><p data-headline-index></p></details></div>
+</dialog>
+<dialog class="intel-dialog indicator-dialog" aria-labelledby="indicator-dialog-title" data-indicator-dialog><div class="intel-dialog__heading"><div><p class="page-eyebrow">Indicator reputation · VirusTotal</p><h2 id="indicator-dialog-title">Indicator report</h2></div><button class="portal-button intel-close" type="button" data-indicator-close>Close <span aria-hidden="true">×</span></button></div><div class="indicator-dialog-body" data-indicator-result></div></dialog>
+</body>
+</html>

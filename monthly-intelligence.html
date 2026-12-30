@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Review monthly CISA KEV additions, critical CVEs, vendor advisories, and related news. Filter by month and product."/>
+<title>Monthly intelligence | SEC//OPS</title>
+<link rel="stylesheet" href="styles.css?v=20261211-organization"/>
+<link rel="stylesheet" href="portal.css?v=20261222-login"/>
+<script defer src="app.js?v=20261222-login"></script>
+<script defer src="intel.js?v=20261212-intel-popup"></script>
+<script defer src="intel-trends.js?v=20261212-yearly-trends"></script>
+</head>
+<body class="portal-page" data-portal-page="intelligence" data-portal-view="monthly-intelligence">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="console-shell">
+<aside class="sidebar" data-portal-sidebar aria-label="Main navigation"></aside>
+<main class="console-main" id="main-content">
+<header class="topbar" data-portal-header></header>
+<section class="page-heading" aria-labelledby="page-title">
+<div><p class="page-eyebrow">Monthly vulnerability monitoring</p><h1 id="page-title">KEV, CVEs &amp; vendor advisories</h1><p class="page-description">Review monthly priority findings, publisher advisories, and related security news. Filter by product to focus your review.</p></div>
+<a class="portal-button" href="/vulnerability-intelligence.html#cve-lookup">CVE lookup →</a>
+</section>
+<p class="portal-feedback" id="launcher-status" role="status" aria-live="polite" data-state="ready" hidden><span class="launcher-status__message"></span></p>
+<section class="overview vi-panel intel-trends" data-intel-trends aria-labelledby="yearly-trends-title" id="yearly-trends">
+<header class="overview__heading"><div><p class="section-kicker">Annual overview · All products</p><h2 id="yearly-trends-title">Yearly vulnerability trends <span data-trend-year-label></span></h2></div><div class="trend-controls"><label>Year <select data-trend-year aria-label="Trend year"><option value="">Current year</option></select></label><button class="overview__refresh" data-trend-refresh type="button">Refresh chart <span aria-hidden="true">↻</span></button></div></header>
+<p class="overview__hint">Hover or tap a month to see its counts. Toggle lines to focus the chart; the month buttons and data table provide the same information.</p>
+<div class="trend-legend" data-trend-legend role="group" aria-label="Show trend lines"></div>
+<div class="trend-chart-wrap"><svg data-trend-chart class="trend-chart" viewBox="0 0 960 330" role="img" aria-labelledby="trend-chart-title trend-chart-description"></svg><div class="trend-tooltip" data-trend-tooltip role="tooltip" hidden></div></div>
+<div class="trend-months" data-trend-months role="group" aria-label="Select month for counts"></div>
+<p class="overview__updated" data-trend-status role="status">Collecting yearly source counts… Missing and future months stay blank.</p>
+<section class="trend-details" aria-labelledby="trend-detail-title"><h3 id="trend-detail-title" data-trend-detail-title>Month details</h3><div class="trend-readings" data-trend-detail-values></div><div class="trend-coverage" data-trend-detail-coverage></div></section>
+<details class="intel-sources"><summary>Yearly counts and coverage table</summary><div class="intel-table-wrap"><table class="intel-table trend-table"><caption class="intel-visually-hidden">Monthly severity counts and CISA KEV additions for the selected year</caption><thead><tr><th scope="col">Month</th><th scope="col">Low</th><th scope="col">Medium</th><th scope="col">High</th><th scope="col">Critical</th><th scope="col">CISA KEV</th><th scope="col">Unscored / v2-only</th><th scope="col">CVSS 0.0</th><th scope="col">Source status</th></tr></thead><tbody data-trend-table></tbody></table></div></details>
+<details class="intel-sources"><summary>Chart definitions and sources</summary><div class="trend-coverage" data-trend-notes></div><p class="overview__hint">Sources: <a href="https://nvd.nist.gov/developers/vulnerabilities" target="_blank" rel="noopener noreferrer">NVD CVE API</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalogue</a> · <a href="https://www.first.org/cvss/v3.1/specification-document#Qualitative-Severity-Rating-Scale" target="_blank" rel="noopener noreferrer">CVSS severity bands</a></p></details>
+<p class="overview__hint">All products · This annual chart is independent of the monthly product filter below. Current month: month to date. Hollow points: month-to-date or cached data. Blank months: future or not yet collected. KEV can overlap severity counts.</p>
+<p class="overview__hint">Severity lines include both NVD and publisher ratings, including secondary ratings. The monthly Critical CVEs card uses NVD's filtered results and its own update time, so counts can differ.</p>
+</section>
+<p class="vi-priority-key portal-section"><span><i class="vi-dot vi-dot--urgent" aria-hidden="true"></i>Red: known exploitation or critical severity</span><span><i class="vi-dot vi-dot--review" aria-hidden="true"></i>Amber: cached or incomplete data</span></p>
+<section aria-labelledby="intelligence-title" class="intelligence overview vi-panel" data-intelligence="" id="intelligence">
+<header class="overview__heading intel-heading">
+<div>
+<p class="section-kicker">Filter &amp; review</p>
+<h2 id="intelligence-title">Monthly intelligence</h2>
+</div>
+<div class="intel-controls">
+<label class="intel-month-label" for="intel-month">Month</label>
+<select aria-label="Intelligence month" data-intel-month="" id="intel-month"><option value="">Current month</option></select>
+<button class="overview__refresh" data-intel-refresh="" type="button">Refresh sources <span aria-hidden="true">↻</span></button>
+</div>
+</header>
+<div class="intel-product-filter">
+<label for="intel-product">Product</label>
+<input aria-describedby="intel-product-help intel-product-matches" autocomplete="off" data-intel-product="" id="intel-product" list="intel-products" maxlength="200" placeholder="All products — Linux, FortiGate, Cisco ISE…" type="search"/>
+<datalist data-intel-products="" id="intel-products"></datalist>
+<button aria-label="Clear product filter" class="overview__refresh" data-intel-product-clear="" disabled="" type="button">Clear filter</button>
+<p id="intel-product-help">Filter by vendor, distribution, or product. FortiGate also matches FortiOS; Cisco ISE matches Identity Services Engine.</p>
+<p data-intel-product-matches="" id="intel-product-matches" role="status">Showing all products.</p>
+</div>
+<div class="vi-monthly-cards"><div class="vi-priority-notice" data-importance="review" data-intel-priority-notice="" role="note"><strong>Checking priority findings</strong><p>Priority follows the selected month and product filter.</p></div>
+<div class="vi-monthly-group"><div class="vi-group-heading"><h3>Priority findings</h3><p>Known exploitation and published critical severity.</p></div><div class="intel-summary intel-summary--priority" data-vi-priority-cards=""><button aria-controls="intel-details" aria-describedby="intel-kev-priority" aria-expanded="false" class="overview-card intel-card" data-intel-card="kev" data-state="unknown" type="button">
+<span class="overview-card__top"><span>CISA KEV additions</span><span class="overview-card__indicator" data-intel-state="">Checking</span></span>
+<strong data-intel-count="">—</strong>
+<span class="overview-card__description" data-intel-description="">Added to CISA's catalogue this month</span><span class="vi-card-priority" data-importance="neutral" data-intel-priority="" id="intel-kev-priority">Checking source priority</span>
+<span class="overview-card__more">View KEV entries <span aria-hidden="true">→</span></span>
+</button><button aria-controls="intel-details" aria-describedby="intel-critical-priority" aria-expanded="false" class="overview-card intel-card" data-intel-card="critical" data-state="unknown" type="button">
+<span class="overview-card__top"><span>NVD critical CVEs</span><span class="overview-card__indicator" data-intel-state="">Checking</span></span>
+<strong data-intel-count="">—</strong>
+<span class="overview-card__description" data-intel-description="">Published this month · CVSS v3/v4 9.0–10.0</span><span class="vi-card-priority" data-importance="neutral" data-intel-priority="" id="intel-critical-priority">Checking source priority</span>
+<span class="overview-card__more">View critical CVEs <span aria-hidden="true">→</span></span>
+</button></div></div>
+<div class="vi-monthly-group"><div class="vi-group-heading"><h3>Supporting coverage</h3><p>Publisher advisories and related security reporting.</p></div><div class="intel-summary intel-summary--coverage" data-vi-coverage-cards=""><button aria-controls="intel-details" aria-describedby="intel-advisories-priority" aria-expanded="false" class="overview-card intel-card" data-intel-card="advisories" data-state="unknown" type="button">
+<span class="overview-card__top"><span>Vendor advisories</span><span class="overview-card__indicator" data-intel-state="">Checking</span></span>
+<strong data-intel-count="">—</strong>
+<span class="overview-card__description" data-intel-description="">PatchLens, Linux vendors, Cisco &amp; Fortinet · all source severities</span><span class="vi-card-priority" data-importance="neutral" data-intel-priority="" id="intel-advisories-priority">Checking source priority</span>
+<span class="overview-card__more">View advisories <span aria-hidden="true">→</span></span>
+</button><button aria-controls="intel-details" aria-describedby="intel-news-priority" aria-expanded="false" class="overview-card intel-card" data-intel-card="news" data-state="unknown" type="button">
+<span class="overview-card__top"><span>Related security news</span><span class="overview-card__indicator" data-intel-state="">Checking</span></span>
+<strong data-intel-count="">—</strong>
+<span class="overview-card__description" data-intel-description="">KEV and critical-CVE coverage from public RSS</span><span class="vi-card-priority" data-importance="neutral" data-intel-priority="" id="intel-news-priority">Checking source priority</span>
+<span class="overview-card__more">View headlines <span aria-hidden="true">→</span></span>
+</button></div></div></div>
+<p class="overview__updated" data-intel-status="" role="status">Checking intelligence sources…</p>
+<dialog aria-describedby="intel-dialog-scope" aria-labelledby="intel-dialog-title" aria-modal="true" class="intel-details intel-dialog" id="intel-details">
+<header class="intel-dialog__heading">
+<div><p class="page-eyebrow">Monthly intelligence</p><h3 data-intel-dialog-title="" id="intel-dialog-title">CISA KEV additions</h3><p data-intel-dialog-scope="" id="intel-dialog-scope">The selected month and product filter apply.</p></div>
+<button aria-label="Close intelligence popup" autofocus="" class="intel-close" data-intel-close="" type="button">Close <span aria-hidden="true">×</span></button>
+</header>
+<div class="intel-dialog__body" data-intel-dialog-body="">
+<div class="intel-details__bar">
+<div aria-label="Intelligence views" class="intel-tabs" role="tablist">
+<button aria-controls="intel-results" aria-selected="true" data-intel-tab="kev" id="intel-tab-kev" role="tab" type="button">KEV additions</button>
+<button aria-controls="intel-results" aria-selected="false" data-intel-tab="critical" id="intel-tab-critical" role="tab" tabindex="-1" type="button">Critical CVEs</button>
+<button aria-controls="intel-results" aria-selected="false" data-intel-tab="news" id="intel-tab-news" role="tab" tabindex="-1" type="button">News coverage</button>
+<button aria-controls="intel-results" aria-selected="false" data-intel-tab="advisories" id="intel-tab-advisories" role="tab" tabindex="-1" type="button">Vendor advisories</button>
+</div>
+</div>
+<div class="intel-search"><label for="intel-search">Filter this view</label><input data-intel-search="" id="intel-search" placeholder="Search CVE, vendor, product, or headline" type="search"/></div>
+<div aria-labelledby="intel-tab-kev" id="intel-results" role="tabpanel" tabindex="0">
+<p class="overview__hint intel-view-note" data-intel-note=""></p>
+<div class="intel-table-wrap"><table class="intel-table"><caption class="intel-visually-hidden" data-intel-caption="">Monthly intelligence</caption><thead data-intel-head=""></thead><tbody data-intel-body=""></tbody></table></div>
+<p class="intel-empty" data-intel-empty="" hidden=""></p>
+</div>
+</div>
+<footer class="intel-pagination intel-dialog__footer"><span aria-live="polite" data-intel-page-label="" role="status"></span><div><button aria-label="Previous page" data-intel-previous="" type="button">Previous</button><button aria-label="Next page" data-intel-next="" type="button">Next</button></div></footer>
+</dialog>
+<details class="intel-sources"><summary>Sources and coverage</summary><ul data-intel-sources=""></ul><div class="overview__hint" data-intel-notes=""></div></details>
+<noscript><p class="overview__hint">Enable JavaScript to load monthly intelligence.</p></noscript>
+</section>
+<footer class="portal-footer" data-portal-footer></footer>
+<noscript><p class="portal-section">Enable JavaScript to use monthly filters and intelligence views. <a href="/vulnerability-intelligence.html">CVE lookup</a> · <a href="/tools.html#vulnerability-management">Vulnerability management tools</a></p></noscript>
+</main>
+</div>
+</body>
+</html>

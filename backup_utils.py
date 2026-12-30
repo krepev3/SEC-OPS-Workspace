@@ -12,8 +12,8 @@ from pathlib import Path
 
 BACKUP_PREFIX = "secops-portal-backup-"
 LATEST_BACKUP_NAME = "secops-portal-backup-latest.zip"
-EXCLUDED_DIRECTORIES = {".agents", ".aws", ".codex", ".git", "__pycache__"}
-EXCLUDED_FILENAMES = {".env", ".env.local"}
+EXCLUDED_DIRECTORIES = {".agents", ".aws", ".codex", ".git", "__pycache__", "backups"}
+EXCLUDED_FILENAMES = {".env", ".env.local", "api-secrets.json", "api-secrets.key"}
 EXCLUDED_SUFFIXES = {".key", ".log", ".pem", ".pyc"}
 
 

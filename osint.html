@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Research public names, usernames, organisations and infrastructure with source selection and an evidence notebook." />
+  <title>OSINT | SEC//OPS</title>
+  <link rel="stylesheet" href="styles.css?v=20261211-organization" />
+  <link rel="stylesheet" href="portal.css?v=20261222-login" />
+  <link rel="stylesheet" href="osint.css?v=20261213-shodan" />
+  <script src="app.js?v=20261222-login" defer></script>
+  <script src="osint.js?v=20261213-shodan" defer></script>
+</head>
+<body class="portal-page osint-page" data-portal-page="osint">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="console-shell">
+    <aside class="sidebar" data-portal-sidebar aria-label="Main navigation"></aside>
+    <main class="console-main" id="main-content">
+      <header class="topbar" data-portal-header></header>
+      <section class="page-heading" aria-labelledby="page-title"><div><p class="page-eyebrow">Open-source intelligence</p><h1 id="page-title">OSINT workspace</h1><p class="page-description">Find public leads, compare sources, and document what you can verify.</p></div><a class="portal-button" href="/threat-intelligence.html">Threat intelligence</a></section>
+      <p class="portal-feedback" id="launcher-status" role="status" aria-live="polite" hidden><span class="launcher-status__message"></span></p>
+      <nav class="osint-nav" aria-label="OSINT workspace"><a href="#lookup">Public lookup</a><a href="#osint-results">Results &amp; searches</a><a href="#notebook">Evidence notebook <span data-osint-note-count>0</span></a><a href="#research-tools">Research applications</a></nav>
+      <section class="portal-section osint-search-panel" id="lookup" aria-labelledby="lookup-title">
+        <div class="section-title"><div><p class="page-eyebrow">Start with an identifier</p><h2 id="lookup-title">Public lookup</h2></div><span class="osint-label">On demand · public sources</span></div>
+        <form data-osint-form novalidate>
+          <div class="osint-query-row"><label><span>Lookup type</span><select data-osint-type aria-label="Lookup type"><option value="person">Person name</option><option value="username">Username</option><option value="organisation">Organisation</option><option value="domain">Domain</option><option value="ip">Public IP address</option></select></label><label class="osint-query"><span data-osint-query-label>Person name</span><input type="search" maxlength="253" placeholder="e.g. Grace Hopper" autocomplete="off" spellcheck="false" aria-describedby="osint-query-help osint-error" data-osint-query /></label></div>
+          <p id="osint-query-help" class="osint-help" data-osint-query-help>Names can match several people. Review each candidate against independent public sources.</p>
+          <fieldset class="osint-sources"><legend>Choose applications &amp; sources</legend><p class="osint-help">Collect public results uses the listed APIs. Open search prepares a link for you to search on that platform.</p><p class="osint-selected" data-osint-selected>Loading selections…</p><details class="osint-picker" data-osint-picker><summary>Change applications &amp; sources</summary><div class="osint-source-actions"><button class="osint-text-button" type="button" data-osint-defaults>Use recommended sources</button><button class="osint-text-button" type="button" data-osint-select-all>Select all compatible</button><button class="osint-text-button" type="button" data-osint-select-none>Clear selection</button></div><div class="osint-source-grid" data-osint-sources><p class="osint-help">Loading source options…</p></div></details></fieldset>
+          <div class="osint-form-footer"><p class="osint-help">Only selected APIs receive the query when you run a lookup. Platform searches open when you select their links. Queries and results are not written to disk; Shodan lookups may be cached in server memory for five minutes.</p><div class="osint-actions"><button class="portal-button" type="button" data-osint-clear>Clear lookup</button><button class="portal-button portal-button--primary" type="submit" disabled data-osint-submit>Run public lookup</button></div></div>
+          <p class="osint-error" role="alert" id="osint-error" hidden data-osint-error></p>
+        </form>
+      </section>
+      <section class="portal-section" id="osint-results" aria-labelledby="results-title">
+        <div class="section-title"><div><p class="page-eyebrow">Review before connecting identities</p><h2 id="results-title">Results &amp; prepared searches</h2></div><span class="osint-label" data-osint-result-count>No lookup yet</span></div>
+        <p class="osint-status" role="status" aria-live="polite" data-osint-status>Select a lookup type and sources to begin.</p>
+        <div class="osint-source-status" data-osint-source-status></div>
+        <div class="osint-result-grid" data-osint-results><div class="osint-empty"><span aria-hidden="true">⌕</span><h3>Your research starts here</h3><p>Collect public source candidates or prepare searches across the applications you select. Add useful source observations to your notebook.</p></div></div>
+        <div class="osint-actions osint-results-pagination" hidden data-osint-pagination><button class="portal-button" type="button" data-osint-previous>Previous</button><span data-osint-result-page></span><button class="portal-button" type="button" data-osint-next>Next</button></div>
+        <div class="osint-search-links" data-osint-search-links></div>
+        <p class="osint-help" data-osint-results-note></p>
+      </section>
+      <section class="portal-section" id="notebook" aria-labelledby="notebook-title">
+        <div class="section-title"><div><p class="page-eyebrow">Keep the source with the observation</p><h2 id="notebook-title">Evidence notebook</h2></div><div class="osint-actions"><button class="portal-button" type="button" data-osint-add-note>Add source manually</button><button class="portal-button" type="button" disabled data-osint-export>Export JSON</button><button class="portal-button" type="button" disabled data-osint-export-md>Export report</button></div></div>
+        <p class="osint-help">Saved only in this browser profile on this portal address. Add context, record whether a lead is corroborated, and export a copy for your investigation.</p>
+        <p class="osint-status" role="status" aria-live="polite" data-osint-note-status></p>
+        <div class="osint-note-grid" data-osint-notes></div>
+      </section>
+      <section class="portal-section" id="research-tools" aria-labelledby="research-tools-title">
+        <div class="section-title"><div><p class="page-eyebrow">Extend your investigation</p><h2 id="research-tools-title">Research applications</h2></div></div>
+        <div class="osint-resource-grid"><article><span class="osint-label">Indicator reputation</span><h3>VirusTotal reports</h3><p>Look up a public URL, domain, IP address or file hash in Threat intelligence. Review engine labels and report dates in a popup.</p><a href="/threat-intelligence.html#indicator-lookup" class="text-link">Open indicator lookup</a></article><article><span class="osint-label">Username research</span><h3>Sherlock</h3><p>Explore username research across supported public websites. Review platform findings before treating accounts as the same person.</p><a href="https://github.com/sherlock-project/sherlock" target="_blank" rel="noopener noreferrer" class="text-link">Project &amp; documentation</a></article><article><span class="osint-label">Username research</span><h3>Maigret</h3><p>Reference a wider username research toolkit and its source-specific checks. This portal does not run the toolkit automatically.</p><a href="https://github.com/soxoj/maigret" target="_blank" rel="noopener noreferrer" class="text-link">Project &amp; documentation</a></article><article><span class="osint-label">Structured collection</span><h3>SpiderFoot CTI</h3><p>Continue a structured investigation in your configured SpiderFoot instance from the Threat intelligence tools section.</p><a href="/threat-intelligence.html#spiderfoot-cti" class="text-link">Open configured tool</a></article><article><span class="osint-label">Research method</span><h3>Verify the connection</h3><p>Record the research question, inspect original sources, compare independent evidence, and preserve dates. Shared names and reused usernames alone do not establish identity.</p><a href="#notebook" class="text-link">Document source observations</a></article></div>
+        <details class="osint-coverage"><summary>Collection scope &amp; source documentation</summary><p>Automated collection uses public APIs with response and concurrency limits. Shodan API requires an administrator-configured key and explicit source selection. It reads indexed observations without scanning targets; CVE associations require product and version verification. It does not crawl arbitrary websites, bypass sign-in or CAPTCHAs, or collect private account content. Search platforms may limit indexing or require an account. Person and organisation reference coverage is source-limited; a missing result does not establish that a person or account does not exist.</p><div data-osint-docs></div><p>DNS and routing results describe infrastructure. They do not establish ownership by a person. Source access errors are shown separately from a successful search returning no results.</p></details>
+      </section>
+      <footer class="portal-footer" data-portal-footer></footer>
+      <noscript><p class="portal-section">Enable JavaScript for public lookup, source selection and the browser notebook.</p></noscript>
+    </main>
+  </div>
+  <dialog class="intel-dialog osint-note-dialog" aria-labelledby="osint-note-title" data-osint-dialog>
+    <div class="intel-dialog__heading"><div><p class="page-eyebrow">Evidence notebook</p><h2 id="osint-note-title" data-osint-note-title>Add source observation</h2></div><button class="portal-button intel-close" type="button" data-osint-close>Close <span aria-hidden="true">×</span></button></div>
+    <form class="osint-note-form" data-osint-note-form><label><span>Observation title</span><input type="text" required maxlength="160" data-osint-note-title-input /></label><label><span>Source URL</span><input type="url" required maxlength="2048" placeholder="https://…" data-osint-note-url /></label><label><span>Source / publisher</span><input type="text" required maxlength="100" data-osint-note-source /></label><label><span>Review status</span><select data-osint-note-review><option value="lead">Unverified lead</option><option value="corroborated">Corroborated by analyst</option><option value="dismissed">Dismissed by analyst</option></select></label><label><span>Notes &amp; corroboration</span><textarea rows="4" maxlength="3000" placeholder="What does the source establish? Add independent references for any identity connection." data-osint-note-text></textarea></label><p class="osint-error" role="alert" hidden data-osint-note-error></p><div class="osint-actions"><button class="portal-button" type="button" data-osint-close>Cancel</button><button class="portal-button portal-button--primary" type="submit">Save in this browser</button></div></form>
+  </dialog>
+</body>
+</html>

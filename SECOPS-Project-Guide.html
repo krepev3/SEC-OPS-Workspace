@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SEC//OPS Project and Operations Guide</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 17mm 16mm 18mm;
+      @bottom-left {
+        content: "SEC//OPS Project and Operations Guide";
+        color: #667085;
+        font: 8pt sans-serif;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        color: #667085;
+        font: 8pt sans-serif;
+      }
+    }
+    @page:first {
+      margin: 0;
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+    :root {
+      --ink: #17212b;
+      --muted: #566373;
+      --line: #d6dde5;
+      --navy: #0c2238;
+      --blue: #1677b8;
+      --cyan: #38bdf8;
+      --green: #18a77b;
+      --amber: #b76e00;
+      --pale: #f3f7fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.46;
+    }
+    .cover {
+      height: 297mm;
+      padding: 28mm 24mm;
+      color: white;
+      background:
+        linear-gradient(145deg, rgba(12,34,56,.98), rgba(9,69,102,.96)),
+        radial-gradient(circle at 75% 20%, #38bdf8, transparent 42%);
+      position: relative;
+      page-break-after: always;
+    }
+    .cover:after {
+      content: "";
+      position: absolute;
+      right: 24mm;
+      bottom: 31mm;
+      width: 48mm;
+      height: 48mm;
+      border: 2px solid rgba(255,255,255,.2);
+      transform: rotate(45deg);
+    }
+    .eyebrow {
+      color: #8dd8ff;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+    .cover h1 {
+      margin: 52mm 0 5mm;
+      color: #ffffff;
+      font-size: 35pt;
+      line-height: 1.05;
+      letter-spacing: -1px;
+    }
+    .cover h2 {
+      margin: 0;
+      color: #cbeeff;
+      font-size: 15pt;
+      font-weight: 400;
+    }
+    .cover .summary {
+      width: 125mm;
+      margin-top: 16mm;
+      padding-left: 5mm;
+      border-left: 3px solid #38bdf8;
+      color: #e4f5ff;
+      font-size: 11pt;
+    }
+    .cover .meta {
+      position: absolute;
+      left: 24mm;
+      bottom: 25mm;
+      color: #bdd9e8;
+      font-size: 9pt;
+      line-height: 1.7;
+    }
+    h1, h2, h3 { color: var(--navy); }
+    h1 {
+      margin: 0 0 5mm;
+      padding-bottom: 2mm;
+      border-bottom: 2px solid var(--blue);
+      font-size: 22pt;
+    }
+    h2 {
+      margin: 7mm 0 2.5mm;
+      font-size: 15pt;
+      break-after: avoid;
+    }
+    h3 {
+      margin: 5mm 0 1.5mm;
+      font-size: 11.5pt;
+      break-after: avoid;
+    }
+    p { margin: 0 0 3mm; }
+    ul, ol { margin: 1mm 0 3mm 5mm; padding-left: 5mm; }
+    li { margin: 0 0 1.2mm; }
+    a { color: #086da8; text-decoration: none; }
+    code {
+      color: #0b4f76;
+      font-family: "DejaVu Sans Mono", monospace;
+      font-size: 8.5pt;
+    }
+    pre {
+      margin: 2mm 0 4mm;
+      padding: 3mm 4mm;
+      border: 1px solid #c9d5df;
+      border-left: 3px solid var(--blue);
+      border-radius: 2px;
+      background: #f5f8fa;
+      color: #163348;
+      font-family: "DejaVu Sans Mono", monospace;
+      font-size: 7.7pt;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      margin: 2mm 0 5mm;
+      border-collapse: collapse;
+      font-size: 8.6pt;
+      break-inside: avoid;
+    }
+    th {
+      padding: 2.2mm;
+      color: white;
+      background: var(--navy);
+      text-align: left;
+      vertical-align: top;
+    }
+    td {
+      padding: 2.1mm;
+      border: 1px solid var(--line);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f7f9fb; }
+    .page { page-break-before: always; }
+    .small { color: var(--muted); font-size: 8.2pt; }
+    .lede { color: #344656; font-size: 10.7pt; }
+    .note, .warning, .success {
+      margin: 3mm 0 4mm;
+      padding: 3mm 4mm;
+      border-left: 3px solid var(--blue);
+      background: #edf7fc;
+      break-inside: avoid;
+    }
+    .warning {
+      border-left-color: var(--amber);
+      background: #fff8e9;
+    }
+    .success {
+      border-left-color: var(--green);
+      background: #edf9f5;
+    }
+    .label {
+      display: inline-block;
+      margin-bottom: 1mm;
+      color: var(--navy);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      font-size: 7.5pt;
+    }
+    .toc {
+      columns: 2;
+      column-gap: 10mm;
+      margin-top: 7mm;
+    }
+    .toc p {
+      margin: 0 0 3mm;
+      padding-bottom: 1.5mm;
+      border-bottom: 1px dotted #aeb9c4;
+      break-inside: avoid;
+    }
+    .arch {
+      margin: 4mm 0 5mm;
+      padding: 4mm;
+      border: 1px solid var(--line);
+      background: var(--pale);
+      text-align: center;
+      break-inside: avoid;
+    }
+    .arch .row { margin: 2mm 0; }
+    .box {
+      display: inline-block;
+      min-width: 37mm;
+      margin: 1mm;
+      padding: 2.5mm 3mm;
+      border: 1px solid #8eb5ca;
+      border-radius: 3px;
+      background: white;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .arrow { color: var(--blue); font-size: 14pt; vertical-align: middle; }
+    .checklist td:first-child { width: 8mm; text-align: center; font-weight: 700; }
+    .file { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="eyebrow">Project Report · Operations Manual</div>
+    <h1>SEC//OPS</h1>
+    <h2>Portal, HTTPS gateway, browser terminals, and Apache Guacamole</h2>
+    <div class="summary">
+      Requirements, architecture, installation, daily operation, remote-host
+      configuration, backup, recovery, and security guidance for the current
+      <strong>secops.local</strong> deployment.
+    </div>
+    <div class="meta">
+      <strong>Deployment:</strong> Kali Linux host<br>
+      <strong>Portal:</strong> https://secops.local/<br>
+      <strong>Guacamole:</strong> https://secops.local/guacamole/<br>
+      <strong>Edition:</strong> 1.0 · 22 November 2026<br>
+      <strong>Classification:</strong> Internal operations guide
+    </div>
+  </section>
+
+  <section>
+    <h1>Document purpose</h1>
+    <p class="lede">
+      This guide records how SEC//OPS is designed and operated on this host. It
+      is intended for the system owner or an administrator rebuilding,
+      maintaining, or troubleshooting the deployment.
+    </p>
+    <div class="note">
+      <span class="label">Credential safety</span><br>
+      This report contains file locations and procedures, but no passwords,
+      private keys, database secrets, or reusable login tokens.
+    </div>
+    <h2>Contents</h2>
+    <div class="toc">
+      <p>1. Executive summary</p>
+      <p>2. System architecture</p>
+      <p>3. Requirements</p>
+      <p>4. Network and HTTPS</p>
+      <p>5. Persistent portal service</p>
+      <p>6. Guacamole installation</p>
+      <p>7. Remote-host connections</p>
+      <p>8. Normal operations</p>
+      <p>9. Backup and recovery</p>
+      <p>10. Security practices</p>
+      <p>11. Troubleshooting</p>
+      <p>12. Reference inventory</p>
+    </div>
+
+    <h2>Quick access</h2>
+    <table>
+      <tr><th>Function</th><th>URL</th><th>Notes</th></tr>
+      <tr><td>SEC//OPS portal</td><td><code>https://secops.local/</code></td><td>Main operator interface.</td></tr>
+      <tr><td>Apache Guacamole</td><td><code>https://secops.local/guacamole/</code></td><td>Remote access to other hosts.</td></tr>
+      <tr><td>Local CA download</td><td><code>http://secops.local/secops-local-ca.crt</code></td><td>Install on authorized LAN clients.</td></tr>
+    </table>
+  </section>
+
+  <section class="page">
+    <h1>1. Executive summary</h1>
+    <p>
+      SEC//OPS is a persistent local security-operations portal. Nginx exposes
+      one HTTPS endpoint to the LAN, while the application backends remain on
+      loopback. The portal provides Blue and Red browser terminals and embeds
+      Apache Guacamole as the remote-access workspace.
+    </p>
+    <p>
+      Guacamole is hosted in Docker on the Kali machine, but its purpose is to
+      connect to <em>other</em> computers. No RDP, SSH, or VNC destination is
+      hard-coded. Administrators create named connections in Guacamole and may
+      choose the destination when they sign in.
+    </p>
+    <h2>Design outcomes</h2>
+    <table>
+      <tr><th>Goal</th><th>Implementation</th></tr>
+      <tr><td>Persistent at boot</td><td>systemd starts SEC//OPS, Nginx, Avahi, and Docker; Compose containers use <code>restart: unless-stopped</code>.</td></tr>
+      <tr><td>Friendly LAN name</td><td>Avahi advertises <code>secops.local</code> by multicast DNS.</td></tr>
+      <tr><td>HTTPS access</td><td>Nginx terminates TLS using a private SEC//OPS CA and redirects HTTP to HTTPS.</td></tr>
+      <tr><td>Backend isolation</td><td>Portal, terminals, and Guacamole bind to <code>127.0.0.1</code>; only Nginx listens on the LAN.</td></tr>
+      <tr><td>Flexible remote access</td><td>Guacamole connections are created after deployment; the operator chooses among configured hosts.</td></tr>
+      <tr><td>Persistent Guacamole data</td><td>PostgreSQL stores users, connections, permissions, and history in a named Docker volume.</td></tr>
+    </table>
+
+    <h1>2. System architecture</h1>
+    <div class="arch">
+      <div class="row"><span class="box">LAN browser</span></div>
+      <div class="arrow">↓ HTTPS 443 / mDNS name</div>
+      <div class="row"><span class="box">Nginx reverse proxy<br><small>secops.local</small></span></div>
+      <div class="arrow">↓ loopback routes</div>
+      <div class="row">
+        <span class="box">Portal<br><small>127.0.0.1:8080</small></span>
+        <span class="box">Blue / Red ttyd<br><small>7681 / 7682</small></span>
+        <span class="box">Guacamole<br><small>127.0.0.1:8888</small></span>
+      </div>
+      <div class="arrow">↓ private Docker network</div>
+      <div class="row">
+        <span class="box">guacd<br><small>protocol proxy</small></span>
+        <span class="box">PostgreSQL<br><small>persistent config</small></span>
+        <span class="box">Remote hosts<br><small>RDP / SSH / VNC</small></span>
+      </div>
+    </div>
+    <p class="small">
+      Nginx routes <code>/</code> to the portal, <code>/terminal/blue/</code>
+      and <code>/terminal/red/</code> to browser terminals, and
+      <code>/guacamole/</code> to the Guacamole web application.
+    </p>
+  </section>
+
+  <section class="page">
+    <h1>3. Requirements</h1>
+    <h2>Host and software</h2>
+    <table>
+      <tr><th>Requirement</th><th>Purpose</th></tr>
+      <tr><td>Linux x86_64 with systemd</td><td>Runs the persistent service unit and bundled runtime.</td></tr>
+      <tr><td>Python 3</td><td>Runs the SEC//OPS portal controller.</td></tr>
+      <tr><td>Nginx</td><td>TLS termination, HTTP redirect, and reverse proxy.</td></tr>
+      <tr><td>Avahi daemon</td><td>Advertises <code>secops.local</code> on the local network.</td></tr>
+      <tr><td>Docker Engine and Compose v2</td><td>Runs Guacamole, guacd, and PostgreSQL.</td></tr>
+      <tr><td>OpenSSL and a local CA</td><td>Creates and inspects the HTTPS certificate.</td></tr>
+      <tr><td>Firewall support</td><td>Allows only the intended LAN-facing services.</td></tr>
+    </table>
+    <p>
+      The current unit assumes user/group <code>secops</code> and project
+      location <code class="file">/home/secops/Documents/SEC⁄⁄OPS</code>.
+      If either changes, update the unit's <code>User</code>,
+      <code>Group</code>, <code>WorkingDirectory</code>, and
+      <code>ExecStart</code>.
+    </p>
+    <h2>Required runtime state</h2>
+    <table>
+      <tr><th>Component</th><th>Expected state</th><th>Role</th></tr>
+      <tr><td><code>secops-portal.service</code></td><td>active, enabled</td><td>Portal plus Blue/Red browser terminals.</td></tr>
+      <tr><td><code>nginx.service</code></td><td>active, enabled</td><td>HTTPS and reverse proxy.</td></tr>
+      <tr><td><code>avahi-daemon.service</code></td><td>active, enabled</td><td>Local hostname discovery.</td></tr>
+      <tr><td><code>docker.service</code></td><td>active, enabled</td><td>Container runtime.</td></tr>
+      <tr><td>Guacamole / guacd / PostgreSQL</td><td>running; database and guacd healthy</td><td>Remote UI, protocol proxy, and durable configuration.</td></tr>
+    </table>
+    <h2>Capacity guidance</h2>
+    <p>
+      Reserve enough disk for container images, PostgreSQL growth, logs, and
+      backups. Concurrent remote sessions consume CPU and memory according to
+      resolution, protocol, and workload. Monitor the host and size it for the
+      expected number of simultaneous operators rather than relying on a fixed
+      minimum.
+    </p>
+    <h2>Client requirements</h2>
+    <ul>
+      <li>A modern browser with JavaScript, WebSocket, and HTML5 support.</li>
+      <li>Layer-2 or routed LAN reachability to the Kali host on TCP 443.</li>
+      <li>mDNS support for <code>.local</code>, or equivalent DNS/hosts mapping.</li>
+      <li>The SEC//OPS local CA installed as a trusted root.</li>
+    </ul>
+  </section>
+
+  <section class="page">
+    <h1>4. Network and HTTPS</h1>
+    <h2>Port matrix</h2>
+    <table>
+      <tr><th>Port</th><th>Exposure</th><th>Use</th></tr>
+      <tr><td>TCP 80</td><td>LAN</td><td>Redirect to HTTPS and public CA certificate download.</td></tr>
+      <tr><td>TCP 443</td><td>LAN</td><td>Portal, terminals, and Guacamole.</td></tr>
+      <tr><td>UDP 5353</td><td>LAN multicast</td><td>mDNS for <code>secops.local</code>.</td></tr>
+      <tr><td>TCP 7681 / 7682</td><td>Loopback only</td><td>Blue and Red browser-terminal backends.</td></tr>
+      <tr><td>TCP 8080</td><td>Loopback only</td><td>SEC//OPS portal backend.</td></tr>
+      <tr><td>TCP 8888</td><td>Loopback only</td><td>Guacamole web backend.</td></tr>
+      <tr><td>RDP 3389, SSH 22, VNC 5900*</td><td>Outbound to targets</td><td>Typical remote protocols; actual ports are per connection.</td></tr>
+    </table>
+    <p class="small">* Examples only. Guacamole uses the host and port saved in each connection.</p>
+
+    <h2>Trusting HTTPS on a LAN client</h2>
+    <ol>
+      <li>Download <code>http://secops.local/secops-local-ca.crt</code>.</li>
+      <li>Verify its SHA-256 fingerprint through a separate trusted channel.</li>
+      <li>Install it in the operating system or browser trusted-root store.</li>
+      <li>Close and reopen the browser, then visit <code>https://secops.local/</code>.</li>
+    </ol>
+    <div class="note">
+      <span class="label">Current CA SHA-256 fingerprint</span><br>
+      <code>1E:25:E3:73:5C:FD:57:96:99:84:A6:91:7B:15:0D:54:B6:FE:DE:7C:06:43:AE:E7:71:20:8A:FC:E3:85:B6:A5</code>
+    </div>
+    <p>
+      The current server certificate is configured for
+      <code>secops.local</code>. The certificate and private key are stored
+      under <code>/etc/secops/tls</code>; the private key must remain root-only.
+      The present certificate is expected to expire on 23 February 2029.
+    </p>
+    <h2>Name resolution</h2>
+    <p>
+      Avahi supplies zero-configuration name resolution on the same multicast
+      domain. For routed VLANs, guest Wi-Fi, or networks that suppress mDNS,
+      create a normal DNS record for the host or use an approved local hosts
+      entry. The name must still match the TLS certificate.
+    </p>
+  </section>
+
+  <section class="page">
+    <h1>5. Persistent portal service</h1>
+    <p>
+      The systemd unit starts the portal as user <code>secops</code> after
+      the network is online. It runs <code>start-secops.sh</code> on loopback,
+      restarts automatically after failure, and terminates the full process
+      group during a controlled stop.
+    </p>
+    <pre>ExecStart=/home/secops/Documents/SEC⁄⁄OPS/start-secops.sh \
+  127.0.0.1 8080 \
+  --blue-base-path=/terminal/blue \
+  --red-base-path=/terminal/red \
+  --guacamole-url=/guacamole/
+Restart=always
+RestartSec=3
+KillMode=control-group</pre>
+    <h2>Install or refresh the unit</h2>
+    <pre>sudo install -m 0644 secops-portal.service /etc/systemd/system/secops-portal.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now secops-portal.service
+systemctl status secops-portal.service --no-pager</pre>
+    <p>
+      After changing <code>start-secops.sh</code>, portal options, or the unit,
+      run <code>sudo systemctl restart secops-portal</code>. After editing the
+      unit itself, also run <code>daemon-reload</code>.
+    </p>
+    <h2>Nginx and Avahi</h2>
+    <pre>sudo nginx -t
+sudo systemctl enable --now nginx avahi-daemon
+sudo systemctl reload nginx</pre>
+    <div class="warning">
+      <span class="label">Do not expose the backend ports</span><br>
+      Keep 7681, 7682, 8080, and 8888 on loopback. Authentication, TLS, and
+      request routing should remain centralized at Nginx.
+    </div>
+  </section>
+
+  <section class="page">
+    <h1>6. Apache Guacamole installation</h1>
+    <p class="lede">
+      The recommended deployment is the persistent Docker Compose stack on the
+      Kali host. Guacamole itself runs locally; remote sessions terminate on
+      the other hosts selected by the operator.
+    </p>
+    <h2>Stack components</h2>
+    <table>
+      <tr><th>Container</th><th>Image</th><th>Purpose</th></tr>
+      <tr><td>guacamole</td><td><code>guacamole/guacamole:1.6.0</code></td><td>HTML5 web application, published only as <code>127.0.0.1:8888</code>.</td></tr>
+      <tr><td>guacd</td><td><code>guacamole/guacd:1.6.0</code></td><td>Translates RDP, SSH, and VNC into the Guacamole protocol.</td></tr>
+      <tr><td>postgres</td><td><code>postgres:17-alpine</code></td><td>Stores users, connections, permissions, and history.</td></tr>
+      <tr><td>schema-init</td><td><code>guacamole/guacamole:1.6.0</code></td><td>Supplies database initialization schema.</td></tr>
+    </table>
+    <h2>New or restored installation</h2>
+    <ol>
+      <li>Install Docker Engine and Docker Compose v2, then enable Docker at boot.</li>
+      <li>Enter the <code>guacamole-deployment</code> directory.</li>
+      <li>Create a fresh database secret if <code>.db_password</code> does not exist.</li>
+      <li>Pull the pinned images and start the stack.</li>
+      <li>Confirm the database and guacd health checks pass.</li>
+      <li>Use Nginx to expose the application at <code>/guacamole/</code>.</li>
+    </ol>
+    <pre>cd /home/secops/Documents/SEC⁄⁄OPS/guacamole-deployment
+openssl rand -hex 32 | tr -d '\n' | \
+  sudo install -o 1001 -g 1001 -m 400 /dev/stdin .db_password
+docker compose pull
+docker compose up -d
+docker compose ps</pre>
+    <div class="warning">
+      Run the secret-generation command only when creating a new database or
+      when the database password is being deliberately rotated. Replacing the
+      secret for an existing database without updating PostgreSQL will prevent
+      Guacamole from logging in.
+    </div>
+    <h2>Initial administrator access</h2>
+    <p>
+      The generated initial administrator credential for this deployment is
+      stored outside the project at
+      <code>~/.config/secops/guacamole-admin-login.txt</code> with mode
+      <code>0600</code>. Sign in at the Guacamole URL, change the password
+      immediately, and then update or securely remove the local record.
+    </p>
+    <div class="success">
+      The historical default <code>guacadmin/guacadmin</code> credential is not
+      intended for continued use. Do not place any password in a URL, portal
+      field, report, screenshot, or project archive.
+    </div>
+  </section>
+
+  <section class="page">
+    <h1>7. Configure remote-host connections</h1>
+    <p>
+      Guacamole is a connection broker. It does not require XRDP on the Kali
+      host unless that host itself is a remote destination. Prepare the
+      intended remote computer, then define a connection in Guacamole.
+    </p>
+    <h2>Connection workflow</h2>
+    <ol>
+      <li>Sign in to Guacamole as an administrator.</li>
+      <li>Open <strong>Settings → Connections → New Connection</strong>.</li>
+      <li>Enter a recognizable name, such as <em>Accounting-PC</em> or <em>Lab-SSH-01</em>.</li>
+      <li>Select RDP, SSH, or VNC.</li>
+      <li>Enter the target hostname/IP and protocol port.</li>
+      <li>Configure authentication and display/security options appropriate to that host.</li>
+      <li>Grant the connection only to the users or groups that need it.</li>
+      <li>Save, sign in as the intended operator, and test the connection.</li>
+    </ol>
+    <h2>Protocol checklist</h2>
+    <table class="checklist">
+      <tr><th>✓</th><th>Protocol</th><th>Remote-host preparation</th></tr>
+      <tr><td>□</td><td>RDP</td><td>Enable Remote Desktop or XRDP on the destination; allow its firewall port; use a permitted account. Prefer NLA/TLS where supported.</td></tr>
+      <tr><td>□</td><td>SSH</td><td>Run an SSH server; use a non-root account and preferably key authentication; verify host keys.</td></tr>
+      <tr><td>□</td><td>VNC</td><td>Run a VNC server on the destination; require authentication; restrict network reachability because classic VNC may lack strong transport security.</td></tr>
+    </table>
+    <h2>Placeholder behavior in SEC//OPS</h2>
+    <p>
+      The portal points to the Guacamole workspace rather than an intended
+      XRDP IP. The actual destination is selected from the connections visible
+      to the signed-in Guacamole user. This keeps target choice flexible and
+      prevents a single host address from being embedded in the portal.
+    </p>
+    <h2>Connectivity test from the Guacamole host</h2>
+    <pre>nc -vz REMOTE_HOST 3389   # RDP example
+nc -vz REMOTE_HOST 22     # SSH example
+nc -vz REMOTE_HOST 5900   # VNC example</pre>
+    <p class="small">
+      Replace the example host and port. A successful TCP test proves reachability,
+      not that the remote account or protocol settings are correct.
+    </p>
+  </section>
+
+  <section class="page">
+    <h1>8. Normal operations</h1>
+    <h2>Daily health check</h2>
+    <pre>systemctl is-active docker secops-portal nginx avahi-daemon
+docker compose -f guacamole-deployment/compose.yaml ps
+curl -I https://secops.local/
+curl -I https://secops.local/guacamole/</pre>
+    <p>
+      All system services should report <code>active</code>. PostgreSQL and
+      guacd should report healthy, the Guacamole application should be running,
+      and both HTTPS URLs should return a successful response.
+    </p>
+    <h2>Common administrative commands</h2>
+    <table>
+      <tr><th>Task</th><th>Command</th></tr>
+      <tr><td>Portal status</td><td><code>systemctl status secops-portal --no-pager</code></td></tr>
+      <tr><td>Portal logs</td><td><code>journalctl -u secops-portal -n 100 --no-pager</code></td></tr>
+      <tr><td>Validate Nginx</td><td><code>sudo nginx -t</code></td></tr>
+      <tr><td>Container status</td><td><code>docker compose -f guacamole-deployment/compose.yaml ps</code></td></tr>
+      <tr><td>Container logs</td><td><code>docker compose -f guacamole-deployment/compose.yaml logs --tail=100 guacamole guacd postgres</code></td></tr>
+      <tr><td>Update pinned images</td><td><code>docker compose -f guacamole-deployment/compose.yaml pull</code>, then <code>up -d</code></td></tr>
+      <tr><td>Certificate dates</td><td><code>openssl x509 -in /etc/secops/tls/secops.local.crt -noout -dates</code></td></tr>
+    </table>
+    <h2>Controlled restart</h2>
+    <pre>sudo systemctl restart docker secops-portal nginx avahi-daemon
+docker compose -f guacamole-deployment/compose.yaml up -d</pre>
+    <p>
+      Existing browser terminals and remote sessions will be interrupted by a
+      restart. Schedule maintenance when operators can reconnect safely.
+    </p>
+    <h2>Updates</h2>
+    <ol>
+      <li>Back up the project and Guacamole database.</li>
+      <li>Review release notes for SEC//OPS dependencies and Guacamole.</li>
+      <li>Keep explicit container image versions; avoid unreviewed floating tags.</li>
+      <li>Pull and recreate the stack, then run the health check.</li>
+      <li>Verify at least one test connection before declaring maintenance complete.</li>
+    </ol>
+  </section>
+
+  <section class="page">
+    <h1>9. Backup and recovery</h1>
+    <h2>What must be backed up</h2>
+    <table>
+      <tr><th>Asset</th><th>Method</th><th>Contains</th></tr>
+      <tr><td>SEC//OPS project</td><td>Versioned copy or project ZIP</td><td>Portal source, service templates, Nginx template, Compose definition, and documentation.</td></tr>
+      <tr><td>Guacamole database</td><td><code>pg_dump</code></td><td>Users, password hashes, connections, permissions, and history.</td></tr>
+      <tr><td>Local CA and server certificate</td><td>Protected offline backup</td><td>Trust chain and HTTPS identity. Private keys require strict access control.</td></tr>
+      <tr><td>Service configuration</td><td>Protected configuration backup</td><td>Installed systemd, Nginx, firewall, and Avahi state.</td></tr>
+    </table>
+    <p>
+      The portal project ZIP intentionally excludes
+      <code>guacamole-deployment/.db_password</code> and does not include the
+      live PostgreSQL named volume. A project ZIP alone cannot restore
+      Guacamole users or saved connections.
+    </p>
+    <h2>Database backup example</h2>
+    <pre>cd /home/secops/Documents/SEC⁄⁄OPS
+docker compose -f guacamole-deployment/compose.yaml \
+  exec -T postgres pg_dump -U guacamole -d guacamole \
+  -Fc &gt; guacamole-backup.dump</pre>
+    <p class="small">
+      Store the resulting dump in encrypted, access-controlled backup storage.
+      Test restores periodically. The command writes credentials and connection
+      configuration from the database into the dump; treat it as sensitive.
+    </p>
+    <h2>Recovery outline</h2>
+    <ol>
+      <li>Restore the project to the expected path or update all absolute paths.</li>
+      <li>Install required system packages and enable Docker, Nginx, and Avahi.</li>
+      <li>Restore TLS material with correct root ownership and restrictive permissions.</li>
+      <li>Create a fresh database secret and start the Compose stack.</li>
+      <li>Restore the PostgreSQL dump using the matching database credentials.</li>
+      <li>Install and enable the SEC//OPS systemd unit and Nginx configuration.</li>
+      <li>Validate services, URLs, CA trust, and a representative remote connection.</li>
+    </ol>
+    <div class="warning">
+      <strong>Never use <code>docker compose down --volumes</code></strong>
+      unless intentionally destroying the Guacamole database. Plain
+      <code>docker compose down</code> preserves the named volume.
+    </div>
+  </section>
+
+  <section class="page">
+    <h1>10. Security practices</h1>
+    <ul>
+      <li>Restrict LAN access to trusted networks; do not publish this private deployment directly to the Internet.</li>
+      <li>Keep backend services on loopback and keep PostgreSQL/guacd on the private Compose network.</li>
+      <li>Use distinct Guacamole accounts, least-privilege groups, and per-connection permissions.</li>
+      <li>Change bootstrap credentials immediately and remove obsolete credential files.</li>
+      <li>Prefer SSH keys and strong RDP security. Avoid storing shared privileged passwords in connection definitions.</li>
+      <li>Protect the local CA private key, TLS private key, database dump, and database secret as high-value material.</li>
+      <li>Patch the Kali host, browser, Docker Engine, Nginx, and containers on a controlled schedule.</li>
+      <li>Review Guacamole login history and service logs for unexpected access attempts.</li>
+      <li>Back up before upgrades and verify recovery procedures before an incident.</li>
+    </ul>
+    <h2>Credential locations</h2>
+    <table>
+      <tr><th>Item</th><th>Location</th><th>Required protection</th></tr>
+      <tr><td>Initial Guacamole admin record</td><td><code>~/.config/secops/guacamole-admin-login.txt</code></td><td>Mode 0600; update or remove after password change.</td></tr>
+      <tr><td>Database secret</td><td><code>guacamole-deployment/.db_password</code></td><td>Not in project backups; only required container UID can read.</td></tr>
+      <tr><td>Public CA certificate</td><td><code>certs/secops-local-ca.crt</code></td><td>Public, but fingerprint must be verified.</td></tr>
+      <tr><td>TLS private keys</td><td><code>/etc/secops/tls</code></td><td>Root-only; never include in reports or ordinary archives.</td></tr>
+    </table>
+
+    <h1>11. Troubleshooting</h1>
+    <table>
+      <tr><th>Symptom</th><th>Checks</th></tr>
+      <tr><td><code>secops.local</code> does not resolve</td><td>Check Avahi on the host, mDNS support on the client, VLAN multicast rules, and firewall UDP 5353.</td></tr>
+      <tr><td>Browser certificate warning</td><td>Install the local CA, verify fingerprint, confirm the browser uses the OS trust store, and ensure the URL hostname matches the certificate.</td></tr>
+      <tr><td>502 Bad Gateway</td><td>Check the relevant loopback backend, portal logs, container status, Nginx upstream paths, and <code>nginx -t</code>.</td></tr>
+      <tr><td>Terminal does not connect</td><td>Check <code>secops-portal.service</code>, ports 7681/7682 on loopback, Nginx WebSocket headers, and browser developer console.</td></tr>
+      <tr><td>Guacamole login page unavailable</td><td>Check Docker, Compose status, PostgreSQL health, port 8888 on loopback, and Guacamole logs.</td></tr>
+      <tr><td>Remote host fails to connect</td><td>Test route and TCP port from the host; confirm remote service, firewall, credentials, protocol security mode, and user authorization.</td></tr>
+      <tr><td>Guacamole cannot access PostgreSQL</td><td>Confirm the secret file still matches the database password and inspect PostgreSQL/Guacamole logs.</td></tr>
+      <tr><td>Service fails after moving project</td><td>Update absolute paths in the systemd unit and any installed configuration, then daemon-reload and restart.</td></tr>
+    </table>
+  </section>
+
+  <section class="page">
+    <h1>12. Reference inventory</h1>
+    <h2>Project files</h2>
+    <table>
+      <tr><th>File</th><th>Purpose</th></tr>
+      <tr><td><code>start-secops.sh</code></td><td>Starts the portable portal and terminal workspaces.</td></tr>
+      <tr><td><code>portable_secops.py</code></td><td>Portal process orchestration and local web service.</td></tr>
+      <tr><td><code>secops-portal.service</code></td><td>Persistent systemd unit template.</td></tr>
+      <tr><td><code>secops-nginx.conf</code></td><td>HTTP/HTTPS virtual host and reverse-proxy routes.</td></tr>
+      <tr><td><code>guacamole-deployment/compose.yaml</code></td><td>Persistent Guacamole, guacd, and PostgreSQL stack.</td></tr>
+      <tr><td><code>guacamole-deployment/README.md</code></td><td>Guacamole-specific deployment and operations notes.</td></tr>
+      <tr><td><code>OPERATIONS.md</code></td><td>Short operational requirements and health-check reference.</td></tr>
+      <tr><td><code>PORTABLE-README.md</code></td><td>Portable runtime instructions and security notes.</td></tr>
+    </table>
+    <h2>Official external documentation</h2>
+    <ul>
+      <li><a href="https://guacamole.apache.org/doc/gug/guacamole-docker.html">Apache Guacamole: installing with Docker</a></li>
+      <li><a href="https://guacamole.apache.org/doc/gug/reverse-proxy.html">Apache Guacamole: reverse proxy configuration</a></li>
+      <li><a href="https://guacamole.apache.org/doc/gug/administration.html">Apache Guacamole: administration</a></li>
+      <li><a href="https://docs.docker.com/engine/storage/volumes/">Docker: persistent volumes</a></li>
+    </ul>
+    <h2>Operator handover checklist</h2>
+    <table class="checklist">
+      <tr><th>✓</th><th>Verification</th></tr>
+      <tr><td>□</td><td>Portal and Guacamole URLs work from an authorized LAN client.</td></tr>
+      <tr><td>□</td><td>Client trusts the verified SEC//OPS local CA.</td></tr>
+      <tr><td>□</td><td>System services and containers start automatically after reboot.</td></tr>
+      <tr><td>□</td><td>Bootstrap administrator password has been changed.</td></tr>
+      <tr><td>□</td><td>At least one least-privilege Guacamole user and test connection work.</td></tr>
+      <tr><td>□</td><td>Project, database, and protected certificate material have recoverable backups.</td></tr>
+      <tr><td>□</td><td>Certificate expiry and maintenance review dates are scheduled.</td></tr>
+    </table>
+    <div class="note">
+      <strong>Primary URLs</strong><br>
+      SEC//OPS: <code>https://secops.local/</code><br>
+      Guacamole: <code>https://secops.local/guacamole/</code>
+    </div>
+    <p class="small">
+      End of guide. Validate commands in a maintenance window before using them
+      on a changed deployment. Local configuration remains the authoritative
+      source if this document and the running system diverge.
+    </p>
+  </section>
+</body>
+</html>

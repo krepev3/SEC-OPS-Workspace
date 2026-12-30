@@ -1,0 +1,60 @@
+.bec-workspace { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; width: min(1160px, calc(100% - 80px)); margin-inline: auto; }
+.bec-workspace .bec-panel { width: 100%; box-sizing: border-box; margin-inline: 0; }
+.bec-panel { margin-top: 0; margin-bottom: 24px; min-width: 0; padding: 26px; border: 1px solid var(--line-strong); border-radius: 8px; background: #101a20; }
+.bec-panel .section-title { flex-wrap: wrap; gap: 12px; }
+.bec-panel h2 { font-size: 21px; }
+.bec-badge { color: #9cdbb9; font: 11px/1.8 var(--mono); white-space: nowrap; }
+.bec-help, .bec-scope p { color: var(--text-soft); font: 14px/1.9 var(--sans); }
+.bec-label, .bec-field-grid label { display: block; color: var(--text-soft); font: 13px/1.8 var(--sans); margin: 16px 0 8px; }
+.bec-panel input:not([type="file"]), .bec-panel textarea { box-sizing: border-box; display: block; width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--text); background: #091319; font: 15px/1.8 var(--sans); }
+.bec-panel textarea { resize: vertical; font: 12px/1.9 var(--mono); }
+.bec-file-row, .bec-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 18px 0; }
+.bec-file-label { display: grid; gap: 8px; font: 13px/1.8 var(--sans); color: var(--text-soft); min-width: 0; }
+.bec-file-label input { max-width: 100%; color: var(--text-soft); font: 12px var(--sans); }
+.bec-file-label input::file-selector-button { border: 1px solid #3a5147; border-radius: 4px; padding: 9px 12px; margin-right: 10px; background: #172b23; color: #a6dfc0; cursor: pointer; }
+.bec-options { margin-top: 20px; padding: 14px 0; border-block: 1px solid var(--line); }
+.bec-options summary { cursor: pointer; color: var(--text-soft); font: 13px/1.8 var(--sans); }
+.bec-field-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.bec-provider-state { color: #9cdbb9; font: 12px/1.9 var(--mono); }
+.bec-provider-state[data-state="unavailable"] { color: #e4b6a8; }
+.bec-message { min-height: 1.8em; color: #b3d6c3; font: 13px/1.8 var(--sans); overflow-wrap: anywhere; }
+.bec-message[data-state="error"] { color: #efaaaa; }
+.bec-scope { background: #0e181d; }
+.bec-scope .page-eyebrow { color: var(--text-faint); font-size: 10px; }
+.bec-reference-links { display: grid; gap: 16px; margin-top: 20px; font-size: 12px; }
+.bec-page .bec-dialog { width: min(1080px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line-strong); background: #0c161d; color: var(--text); }
+.bec-dialog::backdrop { background: #03090dcc; backdrop-filter: blur(4px); }
+.bec-dialog .intel-dialog__heading { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: start; gap: 20px; padding: 22px 26px; border-bottom: 1px solid var(--line); background: #101c23; }
+.bec-dialog h2 { margin: 0; font: 500 23px/1.5 var(--sans); }
+.bec-dialog-body { padding: 26px; }
+.bec-dialog-body h3 { font: 500 18px/1.6 var(--sans); margin: 0 0 12px; }
+.bec-dialog-body p, .bec-dialog-body li { font: 14px/1.9 var(--sans); color: var(--text-soft); overflow-wrap: anywhere; }
+.bec-dialog-section { padding-block: 22px; border-bottom: 1px solid var(--line); }
+.bec-outcome { padding: 20px; border: 1px solid var(--line-strong); background: #13212a; border-radius: 6px; margin-bottom: 8px; }
+.bec-outcome[data-level="high"] { border-color: #8a4149; background: #30191f; }
+.bec-outcome[data-level="review"] { border-color: #766044; background: #272117; }
+.bec-outcome h3 { color: var(--text); }
+.bec-finding { margin: 12px 0; padding: 17px; border: 1px solid var(--line-strong); border-left-width: 3px; border-radius: 5px; background: #121e25; }
+.bec-finding[data-level="high"] { border-color: #8a4149; background: #2b191f; }
+.bec-finding[data-level="review"] { border-left-color: #b78a50; }
+.bec-finding h4 { margin: 0; font: 500 15px/1.8 var(--sans); }
+.bec-evidence { padding: 10px; background: #091117; border-radius: 4px; color: #c1d2dc; font: 12px/1.9 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.bec-metadata { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px 20px; font: 13px/1.9 var(--sans); }
+.bec-metadata dt { color: var(--text-faint); }
+.bec-metadata dd { margin: 0; color: var(--text-soft); overflow-wrap: anywhere; }
+.bec-auth { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: 5px; margin: 12px 0; }
+.bec-auth strong { font: 13px/1.8 var(--mono); overflow-wrap: anywhere; }
+.bec-auth-values { display: flex; flex-wrap: wrap; gap: 8px; }
+.bec-auth-value { border: 1px solid #3b4b54; padding: 5px 8px; border-radius: 4px; font: 12px/1.8 var(--mono); color: var(--text-soft); }
+.bec-auth-value[data-failed="true"] { border-color: #87464d; color: #efb5ba; background: #30191f; }
+.bec-indicators { display: flex; flex-wrap: wrap; gap: 10px; }
+.bec-indicators code { color: #b7cdd9; background: #111e27; border: 1px solid var(--line); padding: 8px 12px; border-radius: 4px; font: 12px/1.8 var(--mono); overflow-wrap: anywhere; }
+.bec-breach-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.bec-breach-item { min-width: 0; padding: 18px; border: 1px solid var(--line-strong); border-radius: 6px; background: #121e25; }
+.bec-breach-item h4 { font: 500 16px/1.8 var(--sans); margin: 0; overflow-wrap: anywhere; }
+.bec-breach-item .bec-data-classes { color: #e3bd9c; font-size: 13px; }
+body:has(.bec-dialog[open]) { overflow: hidden; }
+@media (max-width: 1120px) { .bec-workspace { grid-template-columns: minmax(0, 1fr); } .bec-secondary { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .bec-field-grid { gap: 16px; } }
+@media (max-width: 1000px) { .bec-workspace { width: calc(100% - 48px); } }
+@media (max-width: 620px) { .bec-workspace { width: calc(100% - 32px); } }
+@media (max-width: 700px) { .bec-secondary, .bec-field-grid, .bec-breach-grid { grid-template-columns: minmax(0, 1fr); } .bec-panel, .bec-dialog-body { padding: 18px; } .bec-dialog .intel-dialog__heading { padding: 18px; flex-wrap: wrap; } .bec-dialog h2 { font-size: 19px; } .bec-metadata { grid-template-columns: minmax(0, 1fr); gap: 4px; } .bec-metadata dd { margin-bottom: 10px; } }

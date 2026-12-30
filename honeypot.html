@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SEC//OPS Honeypot workspace for Meercata network alerts and sensor health." />
+  <title>Honeypot project | SEC//OPS</title>
+  <link rel="stylesheet" href="styles.css?v=20261211-organization" />
+  <link rel="stylesheet" href="portal.css?v=20261222-login" />
+  <link rel="stylesheet" href="meercata-admin.css?v=20261229-popup" />
+  <link rel="stylesheet" href="honeypot.css?v=20261229-zoom" />
+  <script src="app.js?v=20261222-login" defer></script>
+  <script src="meercata-admin.js?v=20261229-popup" defer></script>
+  <script src="honeypot.js?v=20261229-registered" defer></script>
+  <link rel="stylesheet" href="honeypot-heatmap.css?v=20261221-priority" />
+  <script src="honeypot-heatmap.js?v=20261229-registered" defer></script>
+</head>
+<body class="portal-page honeypot-page" data-portal-page="honeypot">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="console-shell">
+    <aside class="sidebar" data-portal-sidebar aria-label="Main navigation"></aside>
+    <main class="console-main" id="main-content">
+      <header class="topbar" data-portal-header></header>
+      <section class="page-heading" aria-labelledby="page-title">
+        <div><p class="page-eyebrow">Security monitoring · Meercata</p><h1 id="page-title">Honeypot project</h1><p class="page-description">Network detections, collection status and event history from your connected Meercata sensors.</p></div>
+        <span class="honeypot-phase"><span data-receiver-state>Checking receiver</span></span>
+      </section>
+      <p class="portal-feedback" id="launcher-status" role="status" aria-live="polite" hidden><span class="launcher-status__message"></span></p>
+
+      <section class="portal-section honeypot-project" aria-labelledby="meercata-title">
+        <div class="honeypot-project-copy">
+          <p class="page-eyebrow">Sensor monitoring</p><h2 id="meercata-title">Meercata <span>v2.00</span></h2>
+          <p>Monitor packet capture on each sensor and review Suricata detections. Drop rates measure packets missed by capture on the sensor. They do not measure cellular signal quality or internet packet loss.</p>
+          <p class="honeypot-project-note">Meercata provides network detections. Dedicated honeypot interaction logs will appear here when decoy sources are integrated.</p>
+        </div>
+        <div class="honeypot-connection">
+          <h3>Collection status</h3>
+          <p data-receiver-message role="status" aria-live="polite">Checking the receiver…</p>
+          <a href="/maintenance.html" data-receiver-login hidden>Sign in as administrator, then return to this workspace</a>
+          <dl><dt>API endpoint</dt><dd data-receiver-endpoint>Not reported</dd><dt>API hostname</dt><dd data-receiver-hostname>Not reported</dd><dt>Receiver server</dt><dd data-receiver-server-hostname>Not reported</dd><dt>Stored events</dt><dd data-receiver-total>Unavailable</dd><dt>Last refreshed</dt><dd data-receiver-updated>Unavailable</dd></dl>
+          <div class="collection-actions">
+            <button type="button" data-receiver-refresh>Refresh events</button>
+            <button type="button" data-receiver-card-manage aria-haspopup="dialog" aria-controls="sensor-management">Manage sensors</button>
+            <a class="text-link" href="/maintenance.html#meercata-api" aria-label="Administrator maintenance · Manage sensors and API access">Administrator maintenance</a>
+          </div>
+        </div>
+      </section>
+      <section class="portal-section sensor-topology" aria-labelledby="sensors-title">
+        <div class="section-title">
+          <h2 id="sensors-title">Sensor capture &amp; health</h2>
+          <span class="topology-summary" data-receiver-summary>Checking sensors…</span>
+        </div>
+        <div class="topology-panel" data-receiver-map hidden>
+          <div class="topology-bar">
+            <span class="topology-label"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 7v3M4 13v-3h12v3"/><rect x="7" y="2" width="6" height="5" rx="1"/><rect x="1" y="13" width="6" height="5" rx="1"/><rect x="13" y="13" width="6" height="5" rx="1"/></svg>Logical topology</span>
+            <span id="topology-hint">Drag nodes to arrange · Click to inspect · Gear to manage</span>
+            <div class="topology-tools">
+              <select aria-label="Locate sensor" data-receiver-locate hidden>
+                <option value="">Locate sensor…</option>
+              </select>
+              <div class="topology-zoom" role="group" aria-label="Map zoom">
+                <button type="button" title="Zoom out (−)" aria-label="Zoom out" data-receiver-zoom-out>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg>
+                </button>
+                <button type="button" title="Reset zoom to 100% (0)" aria-label="Reset zoom to 100%" data-receiver-zoom-reset>
+                  <span data-receiver-zoom-value aria-live="polite">100%</span>
+                </button>
+                <button type="button" title="Zoom in (+)" aria-label="Zoom in" data-receiver-zoom-in>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg>
+                </button>
+              </div>
+              <button type="button" data-receiver-fit aria-label="Fit all sensors" title="Fit all sensors">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M6 7h8v6H6Z"/></svg>
+                <span>Fit</span>
+              </button>
+              <button type="button" data-receiver-reset aria-label="Reset layout" title="Reset layout" disabled>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3 8a7.3 7.3 0 1 1 .8 6"/></svg>
+                <span>Reset layout</span>
+              </button>
+              <button type="button" data-receiver-expand aria-expanded="false" aria-label="Expand map" title="Expand map">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/><path d="M8 3v5H3M17 8h-5V3M12 17v-5h5M3 12h5v5"/></svg>
+                <span>Expand</span>
+              </button>
+            </div>
+          </div>
+          <div class="topology-viewport" data-receiver-viewport tabindex="0" role="region" aria-label="Sensor map" aria-describedby="topology-keys">
+            <span class="map-instructions" id="topology-keys">Use plus or minus to zoom, zero for 100%, or Control and the scroll wheel. Drag the background to pan. Use arrow keys to move a focused node.</span>
+            <div class="topology-space" data-receiver-space>
+              <div class="topology-canvas" data-receiver-canvas>
+                <svg class="topology-links" data-receiver-links aria-hidden="true"></svg>
+                <button class="network-endpoint external-endpoint" data-receiver-globe type="button"
+                        aria-haspopup="dialog" aria-controls="network-inspector" aria-describedby="topology-hint">
+                  <span class="endpoint-symbol" data-receiver-external>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19M4 7.2Q12 10 20 7.2M4 16.8Q12 14 20 16.8"/></svg>
+                  </span>
+                  <strong>External network</strong><small data-receiver-network-summary>View details</small>
+                </button>
+                <div class="topology-sensors" data-receiver-sensors role="group" aria-label="Meercata sensors"></div>
+                <button class="network-endpoint receiver-endpoint" type="button" data-receiver-portal
+                        aria-haspopup="dialog" aria-controls="receiver-inspector" aria-describedby="topology-hint">
+                  <span class="endpoint-symbol" data-receiver-collector>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 5.5v6c0 5.4-5 9-9 10.5-4-1.5-9-5.1-9-10.5v-6Z"/><path d="M6.5 12H9l2-4 2 8 2-4h2.5"/></svg>
+                  </span>
+                  <strong>SEC//OPS</strong><small data-receiver-collector-name></small>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="topology-key">
+            <span>External traffic</span><span>HTTPS reports</span><span>No fresh report</span>
+            <span class="topology-timing">Updates every 10 s · Stale after 30 s</span>
+          </div>
+        </div>
+        <dialog class="topology-expanded" data-receiver-expanded aria-label="Expanded logical topology"></dialog>
+        <template data-receiver-template>
+          <div class="sensor-movable">
+            <button class="sensor-node" type="button" aria-haspopup="dialog" aria-controls="sensor-inspector" aria-describedby="topology-hint">
+              <span class="sensor-symbol">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="1.7"/><path d="M8.4 6.3a5.2 5.2 0 0 0 0 7.4m7.2 0a5.2 5.2 0 0 0 0-7.4M5.5 3.5a9.2 9.2 0 0 0 0 13m13 0a9.2 9.2 0 0 0 0-13M12 12v8m-4 1h8"/></svg>
+              </span>
+              <span class="sensor-copy">
+                <span class="sensor-identity"><strong></strong><span class="sensor-interface"></span></span>
+                <span class="sensor-ip"></span>
+                <span class="sensor-reading"><span class="sensor-status"></span><span class="sensor-rate"></span></span>
+              </span>
+            </button>
+            <button type="button" class="sensor-manage" aria-haspopup="dialog" aria-controls="sensor-management">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 2h4l.6 2.6 2 .9 2.3-1.4 2.9 3-1.4 2.2.9 2 2.5.7v4l-2.5.7-.9 2 1.4 2.2-2.9 3-2.3-1.4-2 .9L14 26h-4l-.6-2.6-2-.9-2.3 1.4-2.9-3 1.4-2.2-.9-2L.2 16v-4l2.5-.7.9-2-1.4-2.2 2.9-3 2.3 1.4 2-.9Z" transform="translate(2 .35) scale(.833)"/>
+                <circle cx="12" cy="12" r="3.5"/>
+              </svg>
+            </button>
+          </div>
+        </template>
+      </section>
+      <section class="portal-section priority-monitor" id="priority-heatmap" aria-labelledby="priority-title" data-heatmap-root>
+        <div class="section-title"><div><p class="page-eyebrow">Accepted detections · P1 / P2 / P3</p><h2 id="priority-title">Priority activity heatmap</h2></div><span class="priority-timezone">Detection time · MYT</span></div>
+        <p class="priority-intro">Find busy periods by rule priority. Stronger colour indicates more alerts; select a cell or priority card to inspect its events.</p>
+        <form class="priority-controls" data-heatmap-form>
+          <label>Time window<select name="window" data-heatmap-window><option value="24h">24-hour view · hourly</option><option value="7d">7-day view · daily</option><option value="30d">30-day view · daily</option></select></label>
+          <label>Sensor<select name="sensor" data-heatmap-sensor><option value="">All sensors</option></select></label>
+          <button class="portal-button" type="submit" data-heatmap-refresh>Refresh heatmap</button>
+        </form>
+        <p class="priority-status" role="status" aria-live="polite" data-heatmap-status>Loading priority activity…</p>
+        <div class="priority-cards" data-heatmap-cards></div>
+        <div class="priority-grid" data-heatmap-grid role="region" aria-label="Priority by detection time; scroll horizontally for all buckets" tabindex="0"><p class="priority-empty">Waiting for an authenticated receiver response.</p></div>
+        <div class="priority-legend"><span>Shared intensity scale</span><span class="priority-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Fewer → more alerts</span><span class="priority-current">Latest bucket is partial</span></div>
+        <p class="priority-coverage" data-heatmap-coverage>Counts use stored IDS alerts across the selected window. Sensor health and delivery completeness are assessed separately.</p>
+      </section>
+      <section class="portal-section" id="event-history" aria-labelledby="events-title">
+        <div class="section-title"><h2 id="events-title">Alert &amp; health event history</h2><span data-receiver-page>Most recent events</span></div>
+        <form class="honeypot-filters" data-receiver-filters>
+          <label>Sensor<select name="sensor" data-receiver-sensor><option value="">All sensors</option></select></label>
+          <label>Event type<select name="kind"><option value="">All events</option><option value="ids-alert">Network alerts</option><option value="health-transition">Health transitions</option></select></label>
+          <label>Alert priority<select name="priority"><option value="">All priorities</option><option value="1">P1</option><option value="2">P2</option><option value="3">P3</option><option value="4">P4</option></select></label>
+          <button type="submit">Apply filters</button><button type="button" data-receiver-latest>Latest events</button>
+        </form>
+        <p class="honeypot-log-help">Select a log row to expand its details. Received times are shown in MYT; detection or reported time appears in the expanded view.</p>
+        <div class="honeypot-events honeypot-log" data-receiver-events role="region" aria-labelledby="events-title" tabindex="0"><p>Event history has not been loaded.</p></div>
+        <button type="button" data-receiver-older hidden>Older events</button>
+      </section>
+      <footer class="portal-footer" data-portal-footer></footer>
+    </main>
+  </div>
+  <dialog id="receiver-inspector" class="intel-dialog sensor-inspector" aria-labelledby="receiver-title" data-receiver-portal-dialog>
+    <div class="intel-dialog__heading">
+      <div>
+        <p class="page-eyebrow">Honeypot · HTTPS receiver</p>
+        <h2 id="receiver-title">SEC//OPS</h2>
+      </div>
+      <button type="button" class="intel-close" data-receiver-portal-close autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="intel-dialog__body">
+      <dl class="sensor-details" data-receiver-portal-details></dl>
+      <div class="inspector-actions">
+        <button class="portal-button portal-button--primary" type="button" data-receiver-portal-manage aria-haspopup="dialog" aria-controls="sensor-management">Manage sensors</button>
+        <button class="portal-button" type="button" data-receiver-portal-refresh>Refresh status</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="network-inspector" class="intel-dialog sensor-inspector network-inspector" aria-labelledby="network-title" data-receiver-network-dialog>
+    <div class="intel-dialog__heading">
+      <div>
+        <p class="page-eyebrow">Meercata · Interface settings</p>
+        <h2 id="network-title">External network</h2>
+      </div>
+      <button type="button" class="intel-close" data-receiver-network-close autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="intel-dialog__body">
+      <label class="network-selector">Sensor
+        <select data-receiver-network-sensor></select>
+      </label>
+      <div class="network-overview">
+        <strong data-receiver-network-link></strong>
+        <span data-receiver-network-time></span>
+      </div>
+      <dl class="sensor-details" data-receiver-network-details></dl>
+      <div class="inspector-actions">
+        <button class="portal-button" type="button" data-receiver-network-health>Sensor health</button>
+        <button class="portal-button portal-button--primary" type="button" data-receiver-network-manage aria-haspopup="dialog" aria-controls="sensor-management">Manage sensor</button>
+      </div>
+      <p class="sensor-explainer">Settings come from the selected sensor every 10 seconds. A link can be up even when the Internet or a DNS server is unreachable.</p>
+    </div>
+  </dialog>
+  <dialog id="sensor-inspector" class="intel-dialog sensor-inspector" aria-labelledby="sensor-inspector-name" data-receiver-dialog>
+    <div class="intel-dialog__heading">
+      <div>
+        <p class="page-eyebrow">Meercata · Sensor health</p>
+        <h2 id="sensor-inspector-name" data-receiver-inspector-name></h2>
+      </div>
+      <button type="button" class="intel-close" data-receiver-close autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="intel-dialog__body">
+      <div class="capture-report" data-receiver-inspector-rate></div>
+      <dl class="sensor-details" data-receiver-inspector-details></dl>
+      <div class="inspector-actions">
+        <button class="portal-button portal-button--primary" type="button" data-receiver-manage aria-haspopup="dialog" aria-controls="sensor-management">Manage sensor</button>
+        <button class="portal-button" type="button" data-receiver-inspector-events>View events</button>
+        <button class="portal-button" type="button" data-receiver-inspector-network>Network</button>
+      </div>
+      <p class="sensor-explainer">Capture readings refresh every 10 seconds. Health transitions are reported separately.</p>
+    </div>
+  </dialog>
+  <dialog id="sensor-management" class="intel-dialog sensor-inspector sensor-manager" aria-labelledby="manager-title" data-receiver-manager>
+    <div class="intel-dialog__heading">
+      <div>
+        <p class="page-eyebrow">Meercata · Administrator</p>
+        <h2 id="manager-title" data-receiver-manager-title>Manage sensor</h2>
+      </div>
+      <button type="button" class="intel-close" data-receiver-manager-close autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="intel-dialog__body">
+      <p role="status" data-receiver-manager-status></p>
+      <div data-receiver-manager-content></div>
+    </div>
+  </dialog>
+  <dialog class="intel-dialog priority-dialog" aria-labelledby="priority-dialog-title" data-heatmap-dialog>
+    <div class="intel-dialog__heading"><div><p class="page-eyebrow">Meercata · supporting evidence</p><h2 id="priority-dialog-title" data-heatmap-dialog-title>Priority alerts</h2><p data-heatmap-dialog-scope></p></div><button class="portal-button intel-close" type="button" data-heatmap-close>Close <span aria-hidden="true">×</span></button></div>
+    <div class="priority-dialog-body"><p class="priority-status" role="status" aria-live="polite" data-heatmap-dialog-status></p><div class="honeypot-events" data-heatmap-events></div><div class="priority-pagination"><button class="portal-button" type="button" data-heatmap-newest>Newest in selection</button><button class="portal-button" type="button" hidden data-heatmap-older>Older in selection</button></div></div>
+  </dialog>
+</body>
+</html>

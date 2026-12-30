@@ -3,941 +3,232 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-    <meta
-      name="description"
-      content="A unified security operations console for internal and external tools."
-    />
-    <title>Security Operations Console</title>
-    <link rel="stylesheet" href="styles.css?v=20261120-guacamole-live" />
-    <script src="runtime-config.js?v=20261122-guacamole-generic" defer></script>
-    <script src="app.js?v=20261122-guacamole-generic" defer></script>
+    <meta name="description" content="Monitor platform health and access terminal and remote-desktop workspaces." />
+    <title>Security operations overview | SEC//OPS</title>
+    <link rel="stylesheet" href="styles.css?v=20261211-organization" />
+    <link rel="stylesheet" href="portal.css?v=20261222-login" />
+    <script src="app.js?v=20261222-login" defer></script>
+    <script src="runtime-config.js?v=20261213-overview-workspaces" defer></script>
+    <script src="overview.js?v=20261213-overview-workspaces" defer></script>
   </head>
-  <body>
-    <div class="ambient ambient--one" aria-hidden="true"></div>
-    <div class="ambient ambient--two" aria-hidden="true"></div>
-    <div class="grid-overlay" aria-hidden="true"></div>
-
+  <body class="portal-page" data-portal-page="overview">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="console-shell">
-      <aside class="sidebar">
-        <a class="brand" href="#top" aria-label="Security Operations Console home">
-          <span class="brand-mark" aria-hidden="true"><i></i></span>
-          <span class="brand-copy">
-            <strong>SEC//OPS</strong>
-            <small>Unified console</small>
-          </span>
-        </a>
-
-        <p class="rail-label">Tool directories</p>
-        <nav class="category-nav" aria-label="Tool categories">
-          <a href="#inventory">
-            <span class="nav-code">01</span>
-            <span>Inventory</span>
-            <em>03</em>
-          </a>
-          <a href="#threat-intelligence">
-            <span class="nav-code">02</span>
-            <span>Threat Intel</span>
-            <em>06</em>
-          </a>
-          <a href="#vulnerability-management">
-            <span class="nav-code">03</span>
-            <span>Vulnerability</span>
-            <em>06</em>
-          </a>
-          <a href="#security-operations">
-            <span class="nav-code">04</span>
-            <span>SIEM / CREM / SOAR</span>
-            <em>04</em>
-          </a>
-          <a href="#identity-access-management">
-            <span class="nav-code">05</span>
-            <span>Identity &amp; Access</span>
-            <em>03</em>
-          </a>
-          <a href="#governance">
-            <span class="nav-code">06</span>
-            <span>OWASP &amp; GRC</span>
-            <em>03</em>
-          </a>
-          <a href="#cloud-drive">
-            <span class="nav-code">07</span>
-            <span>Cloud Drive</span>
-            <em>02</em>
-          </a>
-        </nav>
-
-        <button
-          class="backup-download"
-          type="button"
-          data-backup-download
-          aria-label="Create and download a fresh SEC OPS portal backup ZIP"
-        >
-          <span class="backup-download__icon" aria-hidden="true">↓</span>
-          <span class="backup-download__copy">
-            <strong>Portal backup</strong>
-            <small data-backup-label>Create &amp; download ZIP</small>
-          </span>
-          <b aria-hidden="true">↓</b>
-        </button>
-
-        <div class="rail-status" aria-label="WSL network address">
-          <p>WSL IP</p>
-          <strong class="rail-wsl-ip"><i></i><code data-wsl-ip>Detecting...</code></strong>
-        </div>
-      </aside>
-
-      <main class="console-main" id="top">
-        <header class="topbar">
-          <p class="breadcrumb">
-            <span>SEC_CONSOLE</span>
-            <i>/</i>
-            <span>LAUNCHER</span>
-          </p>
-          <div class="topbar-meta">
-            <span class="clock-label">MYT</span>
-            <time id="system-clock" datetime="">--:--:--</time>
-            <span class="access-badge"><i></i> Internal access</span>
-          </div>
-        </header>
-
-        <section class="intro" aria-labelledby="page-title">
-          <p class="eyebrow"><i></i> Unified security workspace</p>
-          <div class="intro-grid">
-            <h1 id="page-title">
-              Krecz<span> | Lyxt</span>
-            </h1>
-            <div class="intro-copy">
-              <p>
-                One controlled launch point for security visibility, intelligence,
-                exposure management, response, and governance.
-              </p>
-              <div class="command-preview" aria-hidden="true">
-                <span>operator@sec-console:~$</span>
-                <strong>select_tool</strong>
-                <i></i>
-              </div>
-            </div>
-          </div>
-
-          <div class="metrics" aria-label="Console summary">
-            <article>
-              <span>Registered tools</span>
-              <strong>23</strong>
-              <small>Approved destinations</small>
-            </article>
-            <article>
-              <span>Directories</span>
-              <strong>07</strong>
-              <small>Operational domains</small>
-            </article>
-            <article>
-              <span>Console state</span>
-              <strong class="metric-word">Ready</strong>
-              <small>Awaiting operator</small>
-            </article>
-          </div>
+      <aside class="sidebar" data-portal-sidebar aria-label="Main navigation"></aside>
+      <main class="console-main" id="main-content">
+        <header class="topbar" data-portal-header></header>
+        <section class="page-heading" aria-labelledby="page-title">
+          <div><p class="page-eyebrow">SEC//OPS workspace</p><h1 id="page-title">Security operations overview</h1><p class="page-description">Monitor platform health and access terminal and remote-desktop workspaces.</p></div>
+          <a class="portal-button portal-button--primary" href="/tools.html">Browse tools <span aria-hidden="true">→</span></a>
         </section>
-
-        <div
-          class="launch-status"
-          id="launcher-status"
-          role="status"
-          aria-live="polite"
-          data-state="ready"
-        >
-          <span class="launch-status__label">console</span>
-          <span class="launch-status__prompt">›</span>
-          <span class="launcher-status__message">Awaiting operator input.</span>
-        </div>
-
-        <section class="terminal-workspaces" aria-labelledby="terminal-workspaces-title">
-          <header class="terminal-workspaces__heading">
-            <div>
-              <p><i></i> Shelling</p>
-              <h2 id="terminal-workspaces-title">Shell Workspaces</h2>
-            </div>
-            <p>
-              Two independent idle web CLI terminals for defensive operations and
-              authorized assessment work. Connect to a remote host only when needed.
-            </p>
-          </header>
-
-          <div class="shell-workspace-grid">
-            <article class="shell-workspace shell-workspace--blue" data-shell-workspace="blue" aria-labelledby="blue-shell-title">
-              <header class="shell-workspace__bar">
-                <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
-                <div class="shell-workspace__identity">
-                  <span>Blue Team</span>
-                  <h3 id="blue-shell-title">Defense CLI</h3>
-                </div>
-                <span class="shell-workspace__status"><i></i> Online</span>
-              </header>
-              <div class="shell-workspace__route">
-                <span>Idle web CLI</span>
-                <div class="shell-workspace__route-actions">
-                  <code>bash · on demand</code>
-                  <button
-                    class="shell-killswitch shell-killswitch--blue"
-                    type="button"
-                    data-shell-killswitch="blue"
-                    data-state="idle"
-                    aria-label="Arm the Blue Team terminal disconnect killswitch"
-                    title="Disconnect all active Blue Team terminal sessions"
-                  >
-                    <i aria-hidden="true"></i>
-                    <span data-shell-killswitch-label>Killswitch</span>
-                  </button>
-                </div>
-              </div>
-              <div class="shell-workspace__tabs">
-                <div class="shell-workspace__tab-list" data-shell-tab-list="blue" role="tablist" aria-label="Blue Team terminal sessions">
-                  <div class="shell-workspace__tab-item" data-shell-tab-item="blue-1">
-                    <button class="shell-workspace__tab is-active" id="shell-tab-blue-1" type="button" role="tab" aria-selected="true" aria-controls="blue-team-terminal-1" data-shell-tab="blue" data-shell-id="1"><span>BLUE</span> 01</button>
-                    <button class="shell-workspace__tab-close" type="button" aria-label="Close Blue Team terminal 1" title="Close terminal" data-shell-close="blue" data-shell-id="1" disabled>×</button>
-                  </div>
-                </div>
-                <div class="shell-workspace__tab-actions">
-                  <span data-shell-count="blue" aria-live="polite">01 / 04</span>
-                  <button class="shell-workspace__tab-add" type="button" aria-label="Open another Blue Team terminal" title="New Blue Team terminal" data-shell-add="blue">+</button>
-                </div>
-              </div>
-              <div class="shell-workspace__sessions" data-shell-sessions="blue">
-                <iframe
-                  class="shell-workspace__frame is-active"
-                  id="blue-team-terminal-1"
-                  src="about:blank"
-                  title="Blue Team idle web CLI terminal session 1"
-                  role="tabpanel"
-                  aria-labelledby="shell-tab-blue-1"
-                  data-shell-frame="blue"
-                  data-shell-id="1"
-                  loading="eager"
-                  allow="clipboard-read; clipboard-write"
-                ></iframe>
-              </div>
-              <footer class="shell-workspace__footer">
-                <span>Local CLI</span>
-                <span>Connect on demand</span>
-                <strong>BLUE / DEFENSE</strong>
-              </footer>
-            </article>
-
-            <article class="shell-workspace shell-workspace--red" data-shell-workspace="red" aria-labelledby="red-shell-title">
-              <header class="shell-workspace__bar">
-                <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
-                <div class="shell-workspace__identity">
-                  <span>Red Team</span>
-                  <h3 id="red-shell-title">Assessment CLI</h3>
-                </div>
-                <span class="shell-workspace__status"><i></i> Online</span>
-              </header>
-              <div class="shell-workspace__route shell-workspace__route--red">
-                <span>Idle web CLI</span>
-                <div class="shell-workspace__route-actions">
-                  <code>bash · on demand</code>
-                  <button
-                    class="shell-killswitch"
-                    type="button"
-                    data-shell-killswitch="red"
-                    data-state="idle"
-                    aria-label="Arm the Red Team terminal disconnect killswitch"
-                    title="Disconnect all active Red Team terminal sessions"
-                  >
-                    <i aria-hidden="true"></i>
-                    <span data-shell-killswitch-label>Killswitch</span>
-                  </button>
-                </div>
-              </div>
-              <div class="shell-workspace__tabs">
-                <div class="shell-workspace__tab-list" data-shell-tab-list="red" role="tablist" aria-label="Red Team terminal sessions">
-                  <div class="shell-workspace__tab-item" data-shell-tab-item="red-1">
-                    <button class="shell-workspace__tab is-active" id="shell-tab-red-1" type="button" role="tab" aria-selected="true" aria-controls="red-team-terminal-1" data-shell-tab="red" data-shell-id="1"><span>RED</span> 01</button>
-                    <button class="shell-workspace__tab-close" type="button" aria-label="Close Red Team terminal 1" title="Close terminal" data-shell-close="red" data-shell-id="1" disabled>×</button>
-                  </div>
-                </div>
-                <div class="shell-workspace__tab-actions">
-                  <span data-shell-count="red" aria-live="polite">01 / 04</span>
-                  <button class="shell-workspace__tab-add" type="button" aria-label="Open another Red Team terminal" title="New Red Team terminal" data-shell-add="red">+</button>
-                </div>
-              </div>
-              <div class="shell-workspace__sessions" data-shell-sessions="red">
-                <iframe
-                  class="shell-workspace__frame is-active"
-                  id="red-team-terminal-1"
-                  src="about:blank"
-                  title="Red Team idle web CLI terminal session 1"
-                  role="tabpanel"
-                  aria-labelledby="shell-tab-red-1"
-                  data-shell-frame="red"
-                  data-shell-id="1"
-                  loading="eager"
-                  allow="clipboard-read; clipboard-write"
-                ></iframe>
-              </div>
-              <footer class="shell-workspace__footer">
-                <span>Local CLI</span>
-                <span>Connect on demand</span>
-                <strong>RED / ASSESSMENT</strong>
-              </footer>
-            </article>
-          </div>
-
-          <p class="terminal-workspaces__notice">
-            <strong>Transport notice:</strong> trusted LAN only. The current HTTP
-            terminal transport is not encrypted.
-          </p>
-        </section>
-
-        <section class="remote-desktop" id="remote-access" aria-labelledby="remote-access-title">
-          <header class="remote-desktop__heading">
-            <div>
-              <p><i></i> Graphical remote access</p>
-              <h2 id="remote-access-title">Remote Access over Guacamole</h2>
-            </div>
-            <p>
-              A permanent in-page desktop stage for an Apache Guacamole gateway.
-              Remote targets and credentials remain managed by Guacamole.
-            </p>
-          </header>
-
-          <article class="rdp-workspace" data-rdp-workspace aria-label="Guacamole remote-access workspace">
-            <header class="rdp-workspace__bar">
-              <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div class="rdp-workspace__identity">
-                <span>Remote Host</span>
-                <h3>Remote Desktop Console</h3>
-              </div>
-              <span class="rdp-workspace__status" data-rdp-status data-state="unconfigured">
-                <i></i><span>Awaiting gateway</span>
-              </span>
-            </header>
-
-            <form class="rdp-config" data-rdp-config>
-              <label>
-                <span>Guacamole gateway URL</span>
-                <input
-                  type="url"
-                  inputmode="url"
-                  autocomplete="off"
-                  spellcheck="false"
-                  placeholder="http://GUACAMOLE_HOST:8080/guacamole/"
-                  aria-describedby="rdp-config-note"
-                  data-guacamole-url
-                />
-              </label>
-              <label>
-                <span>Connection label <small>optional</small></span>
-                <input
-                  type="text"
-                  autocomplete="off"
-                  spellcheck="false"
-                  maxlength="96"
-                  placeholder="e.g. finance-rdp or linux-ssh"
-                  data-remote-target-input
-                />
-              </label>
-              <div class="rdp-config__actions">
-                <button class="rdp-action rdp-action--primary" type="submit">Load workspace</button>
-                <button class="rdp-action" type="button" data-rdp-clear>Clear</button>
-                <button class="rdp-action" type="button" data-rdp-popout disabled>Open gateway</button>
-              </div>
-              <p id="rdp-config-note" class="rdp-config__note" data-rdp-feedback aria-live="polite">
+        <p class="portal-feedback" id="launcher-status" role="status" aria-live="polite" data-state="ready" hidden><span class="launcher-status__message"></span></p>
+        <nav class="portal-section page-tabs overview-tabs" aria-label="Overview sections"><a href="#overview">Platform status</a><a href="#terminals">Terminal workspaces</a><a href="#remote-access">Remote desktop</a></nav>
+        <section aria-labelledby="overview-title" class="overview" data-overview="" id="overview">
+<header class="overview__heading">
+<div>
+<p class="section-kicker">Platform health</p>
+<h2 id="overview-title">Platform status</h2>
+</div>
+<button class="overview__refresh" data-overview-refresh="" type="button">Refresh status <span aria-hidden="true">↻</span></button>
+</header>
+<div class="overview__grid">
+<button aria-controls="overview-details" aria-expanded="false" class="overview-card" data-overview-card="services" data-state="unknown" id="overview-services" type="button">
+<span class="overview-card__top"><span>Services</span><span class="overview-card__indicator" data-overview-state="">Checking</span></span>
+<strong data-overview-value="">—</strong>
+<span class="overview-card__description" data-overview-description="">Portal and supporting services</span>
+<span class="overview-card__more">Details <span aria-hidden="true">+</span></span>
+</button>
+<button aria-controls="overview-details" aria-expanded="false" class="overview-card" data-overview-card="host" data-state="unknown" id="overview-host" type="button">
+<span class="overview-card__top"><span>Host</span><span class="overview-card__indicator" data-overview-state="">Checking</span></span>
+<strong data-overview-value="">—</strong>
+<span class="overview-card__description" data-overview-description="">CPU, memory, disk, and uptime</span>
+<span class="overview-card__more">Details <span aria-hidden="true">+</span></span>
+</button>
+<button aria-controls="overview-details" aria-expanded="false" class="overview-card" data-overview-card="terminals" data-state="unknown" id="overview-terminals" type="button">
+<span class="overview-card__top"><span>Terminals</span><span class="overview-card__indicator" data-overview-state="">Checking</span></span>
+<strong data-overview-value="">—</strong>
+<span class="overview-card__description" data-overview-description="">Blue and Red shell backends</span>
+<span class="overview-card__more">Details <span aria-hidden="true">+</span></span>
+</button>
+<button aria-controls="overview-details" aria-expanded="false" class="overview-card" data-overview-card="backups" data-state="unknown" id="overview-backups" type="button">
+<span class="overview-card__top"><span>Backups</span><span class="overview-card__indicator" data-overview-state="">Checking</span></span>
+<strong data-overview-value="">—</strong>
+<span class="overview-card__description" data-overview-description="">Project ZIP and Guacamole data</span>
+<span class="overview-card__more">Details <span aria-hidden="true">+</span></span>
+</button>
+<button aria-controls="overview-details" aria-expanded="false" class="overview-card" data-overview-card="https" data-state="unknown" id="overview-https" type="button">
+<span class="overview-card__top"><span>HTTPS</span><span class="overview-card__indicator" data-overview-state="">Checking</span></span>
+<strong data-overview-value="">—</strong>
+<span class="overview-card__description" data-overview-description="">Gateway certificate and expiry</span>
+<span class="overview-card__more">Details <span aria-hidden="true">+</span></span>
+</button>
+</div>
+<div aria-labelledby="overview-details-title" class="overview__details" hidden="" id="overview-details" role="region">
+<h3 data-overview-details-title="" id="overview-details-title">Service details</h3>
+<dl class="overview__readings" data-overview-rows=""></dl>
+<p class="overview__hint" data-overview-hint=""></p>
+<a class="overview__workspace-link" data-overview-workspace-link="" hidden="" href="#terminals">Open terminal workspaces</a>
+</div>
+<p class="overview__updated" data-overview-updated="" role="status">Checking local status…</p>
+<noscript><p class="overview__hint">Enable JavaScript to load live readings.</p></noscript>
+</section>
+        <details class="portal-section overview-workspaces" id="operator-workspaces" data-overview-workspaces>
+          <summary><span><span class="page-eyebrow">Operator access</span><strong>Terminal &amp; remote workspaces</strong><span class="overview-workspaces__description">Blue Team, Red Team, and Guacamole remote desktop</span></span><span class="overview-workspaces__toggle" aria-hidden="true">Open workspaces</span></summary>
+          <div class="overview-workspaces__body">
+            <p class="overview-workspaces__status" role="status" aria-live="polite" data-workspaces-status>Open this section to load terminal and remote-access workspaces.</p>
+<section aria-labelledby="terminal-workspaces-title" class="terminal-workspaces" id="terminals">
+<header class="terminal-workspaces__heading">
+<div>
+<p>Local terminals</p>
+<h2 id="terminal-workspaces-title">Terminal workspaces</h2>
+</div>
+<p>Separate Blue Team and Red Team sessions for security operations and assessment work.</p>
+</header>
+<div class="shell-workspace-grid">
+<article aria-labelledby="blue-shell-title" class="shell-workspace shell-workspace--blue" data-shell-workspace="blue">
+<header class="shell-workspace__bar">
+<div aria-hidden="true" class="window-controls"><i></i><i></i><i></i></div>
+<div class="shell-workspace__identity">
+<span>Blue Team</span>
+<h3 id="blue-shell-title">Defense CLI</h3>
+</div>
+<span class="shell-workspace__status"><i></i> Bash terminal</span>
+</header>
+<div class="shell-workspace__route">
+<span>Local Bash session</span>
+<div class="shell-workspace__route-actions">
+<code>bash · on demand</code>
+<button aria-label="Disconnect all Blue Team terminal sessions" class="shell-killswitch shell-killswitch--blue" data-shell-killswitch="blue" data-state="idle" title="Disconnect all active Blue Team terminal sessions" type="button">
+<i aria-hidden="true"></i>
+<span data-shell-killswitch-label="">Disconnect all</span>
+</button>
+</div>
+</div>
+<div class="shell-workspace__tabs">
+<div aria-label="Blue Team terminal sessions" class="shell-workspace__tab-list" data-shell-tab-list="blue" role="tablist">
+<div class="shell-workspace__tab-item" data-shell-tab-item="blue-1">
+<button aria-controls="blue-team-terminal-1" aria-selected="true" class="shell-workspace__tab is-active" data-shell-id="1" data-shell-tab="blue" id="shell-tab-blue-1" role="tab" type="button"><span>BLUE</span> 01</button>
+<button aria-label="Close Blue Team terminal 1" class="shell-workspace__tab-close" data-shell-close="blue" data-shell-id="1" disabled="" title="Close terminal" type="button">×</button>
+</div>
+</div>
+<div class="shell-workspace__tab-actions">
+<span aria-live="polite" data-shell-count="blue">01 / 04</span>
+<button aria-label="Open another Blue Team terminal" class="shell-workspace__tab-add" data-shell-add="blue" title="New Blue Team terminal" type="button">+</button>
+</div>
+</div>
+<div class="shell-workspace__sessions" data-shell-sessions="blue">
+<iframe allow="clipboard-read; clipboard-write" aria-labelledby="shell-tab-blue-1" class="shell-workspace__frame is-active" data-shell-frame="blue" data-shell-id="1" id="blue-team-terminal-1" loading="eager" role="tabpanel" src="about:blank" title="Blue Team idle web CLI terminal session 1"></iframe>
+</div>
+<footer class="shell-workspace__footer">
+<span>Local CLI</span>
+<span>Connect on demand</span>
+<strong>BLUE / DEFENSE</strong>
+</footer>
+</article>
+<article aria-labelledby="red-shell-title" class="shell-workspace shell-workspace--red" data-shell-workspace="red">
+<header class="shell-workspace__bar">
+<div aria-hidden="true" class="window-controls"><i></i><i></i><i></i></div>
+<div class="shell-workspace__identity">
+<span>Red Team</span>
+<h3 id="red-shell-title">Assessment CLI</h3>
+</div>
+<span class="shell-workspace__status"><i></i> Bash terminal</span>
+</header>
+<div class="shell-workspace__route shell-workspace__route--red">
+<span>Local Bash session</span>
+<div class="shell-workspace__route-actions">
+<code>bash · on demand</code>
+<button aria-label="Disconnect all Red Team terminal sessions" class="shell-killswitch" data-shell-killswitch="red" data-state="idle" title="Disconnect all active Red Team terminal sessions" type="button">
+<i aria-hidden="true"></i>
+<span data-shell-killswitch-label="">Disconnect all</span>
+</button>
+</div>
+</div>
+<div class="shell-workspace__tabs">
+<div aria-label="Red Team terminal sessions" class="shell-workspace__tab-list" data-shell-tab-list="red" role="tablist">
+<div class="shell-workspace__tab-item" data-shell-tab-item="red-1">
+<button aria-controls="red-team-terminal-1" aria-selected="true" class="shell-workspace__tab is-active" data-shell-id="1" data-shell-tab="red" id="shell-tab-red-1" role="tab" type="button"><span>RED</span> 01</button>
+<button aria-label="Close Red Team terminal 1" class="shell-workspace__tab-close" data-shell-close="red" data-shell-id="1" disabled="" title="Close terminal" type="button">×</button>
+</div>
+</div>
+<div class="shell-workspace__tab-actions">
+<span aria-live="polite" data-shell-count="red">01 / 04</span>
+<button aria-label="Open another Red Team terminal" class="shell-workspace__tab-add" data-shell-add="red" title="New Red Team terminal" type="button">+</button>
+</div>
+</div>
+<div class="shell-workspace__sessions" data-shell-sessions="red">
+<iframe allow="clipboard-read; clipboard-write" aria-labelledby="shell-tab-red-1" class="shell-workspace__frame is-active" data-shell-frame="red" data-shell-id="1" id="red-team-terminal-1" loading="eager" role="tabpanel" src="about:blank" title="Red Team idle web CLI terminal session 1"></iframe>
+</div>
+<footer class="shell-workspace__footer">
+<span>Local CLI</span>
+<span>Connect on demand</span>
+<strong>RED / ASSESSMENT</strong>
+</footer>
+</article>
+</div>
+</section>
+<section aria-labelledby="remote-access-title" class="remote-desktop" id="remote-access">
+<header class="remote-desktop__heading">
+<div>
+<p>Apache Guacamole</p>
+<h2 id="remote-access-title">Remote desktop</h2>
+</div>
+<p>Connect to a configured Guacamole gateway, then select a remote desktop or host after signing in.</p>
+</header>
+<article aria-label="Guacamole remote-access workspace" class="rdp-workspace" data-rdp-workspace="">
+<header class="rdp-workspace__bar">
+<div aria-hidden="true" class="window-controls"><i></i><i></i><i></i></div>
+<div class="rdp-workspace__identity">
+<span>Remote Host</span>
+<h3>Remote Desktop Console</h3>
+</div>
+<span class="rdp-workspace__status" data-rdp-status="" data-state="unconfigured">
+<i></i><span>Awaiting gateway</span>
+</span>
+</header>
+<form class="rdp-config" data-rdp-config="">
+<label>
+<span>Guacamole gateway URL</span>
+<input aria-describedby="rdp-config-note" autocomplete="off" data-guacamole-url="" inputmode="url" placeholder="https://gateway.example/guacamole/" spellcheck="false" type="url"/>
+</label>
+<label>
+<span>Connection label <small>optional</small></span>
+<input autocomplete="off" data-remote-target-input="" maxlength="96" placeholder="e.g. finance-rdp or linux-ssh" spellcheck="false" type="text"/>
+</label>
+<div class="rdp-config__actions">
+<button class="rdp-action rdp-action--primary" type="submit">Load workspace</button>
+<button class="rdp-action" data-rdp-clear="" type="button">Clear</button>
+<button class="rdp-action" data-rdp-popout="" disabled="" type="button">Open gateway</button>
+</div>
+<p aria-live="polite" class="rdp-config__note" data-rdp-feedback="" id="rdp-config-note">
                 Configuration is saved only in this browser. Do not place credentials in the URL.
               </p>
-            </form>
-
-            <div class="rdp-stage" data-rdp-stage>
-              <iframe
-                title="Remote desktop through Apache Guacamole"
-                src="about:blank"
-                loading="eager"
-                allow="clipboard-read; clipboard-write; fullscreen"
-                referrerpolicy="same-origin"
-                allowfullscreen
-                hidden
-                data-rdp-frame
-              ></iframe>
-              <div class="rdp-empty" data-rdp-empty>
-                <div class="rdp-empty__monitor" aria-hidden="true"><i></i></div>
-                <p>Guacamole / RDP</p>
-                <h3>Desktop gateway standing by</h3>
-                <span>
+</form>
+<div class="rdp-stage" data-rdp-stage="">
+<iframe allow="clipboard-read; clipboard-write; fullscreen" allowfullscreen="" data-rdp-frame="" hidden="" loading="eager" referrerpolicy="same-origin" src="about:blank" title="Remote desktop through Apache Guacamole"></iframe>
+<div class="rdp-empty" data-rdp-empty="">
+<div aria-hidden="true" class="rdp-empty__monitor"><i></i></div>
+<p>Guacamole / RDP</p>
+<h3>Desktop gateway standing by</h3>
+<span>
                   Enter the Guacamole web address above when the gateway is ready.
                   Choose the destination after signing in to Guacamole.
                 </span>
-                <code data-remote-target>Choose in Guacamole</code>
-              </div>
-            </div>
+<code data-remote-target="">Choose in Guacamole</code>
+</div>
+</div>
+<footer class="rdp-workspace__footer">
+<span>Browser → Guacamole → remote host</span>
+<span data-remote-target="">Choose in Guacamole</span>
+<strong>GRAPHICAL SESSION</strong>
+</footer>
+</article>
 
-            <footer class="rdp-workspace__footer">
-              <span>Browser → Guacamole → XRDP</span>
-              <span data-remote-target>Choose in Guacamole</span>
-              <strong>GRAPHICAL SESSION</strong>
-            </footer>
-          </article>
-
-          <p class="remote-desktop__notice">
-            <strong>Gateway notice:</strong> this panel is ready for Guacamole, but it does
-            not create the Guacamole server or its remote connections by itself.
-          </p>
-        </section>
-
-        <section class="tool-section tool-section--inventory" id="inventory">
-          <div class="section-heading">
-            <div class="section-index"><span>01</span><i></i></div>
-            <div>
-              <p class="section-kicker">Asset visibility</p>
-              <h2>Inventory</h2>
-            </div>
-            <p class="section-description">
-              Endpoint, asset, patch, and network records for a reliable operational baseline.
-            </p>
-            <span class="section-count">03 tools</span>
+</section>
           </div>
-
-          <div class="tool-grid">
-            <button class="tool-card" type="button" data-app-id="suts-inventory">
-              <span class="tool-card__top">
-                <span class="tool-monogram">SI</span>
-                <span class="access-tag access-tag--workspace">Workspace</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Security asset register</small>
-                <strong>SUTS Inventory</strong>
-                <span>Open the security visibility inventory workbook.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>SharePoint / XLSX</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="vlan-allocation">
-              <span class="tool-card__top">
-                <span class="tool-monogram">VA</span>
-                <span class="access-tag access-tag--workspace">Workspace</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Network allocation register</small>
-                <strong>VLAN Allocation</strong>
-                <span>Reference documented network segmentation.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>SharePoint / Wiki</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="entra">
-              <span class="tool-card__top">
-                <span class="tool-monogram">EN</span>
-                <span class="access-tag access-tag--external">Cloud</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Microsoft identity &amp; endpoint</small>
-                <strong>Entra</strong>
-                <span>Open the Microsoft Intune administration portal.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>intune.microsoft.com</code><b>Launch ↗</b>
-              </span>
-            </button>
-          </div>
-        </section>
-
-        <section
-          class="tool-section tool-section--intel"
-          id="threat-intelligence"
-        >
-          <div class="section-heading">
-            <div class="section-index"><span>02</span><i></i></div>
-            <div>
-              <p class="section-kicker">Context &amp; reconnaissance</p>
-              <h2>Threat Intelligence</h2>
-            </div>
-            <p class="section-description">
-              Investigate exposure, enrich indicators, and separate meaningful activity from noise.
-            </p>
-            <span class="section-count">06 tools</span>
-          </div>
-
-          <div class="tool-grid">
-            <button class="tool-card" type="button" data-app-id="spiderfoot-cti">
-              <span class="tool-card__top">
-                <span class="tool-monogram">SF</span>
-                <span class="access-tag access-tag--internal">Internal</span>
-              </span>
-              <span class="tool-card__body">
-                <small>OSINT &amp; reconnaissance</small>
-                <strong>SpiderFoot CTI</strong>
-                <span>Start a structured intelligence scan.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>172.16.30.144:8084</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button
-              class="tool-card"
-              type="button"
-              data-app-id="threat-map-greynoise"
-            >
-              <span class="tool-card__top">
-                <span class="tool-monogram">GN</span>
-                <span class="access-tag access-tag--external">External</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Internet noise intelligence</small>
-                <strong>GreyNoise Threat Map</strong>
-                <span>Explore real-time global scanning activity.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>threat-map.greynoise.io</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="ransomware-live">
-              <span class="tool-card__top">
-                <span class="tool-monogram">RW</span>
-                <span class="access-tag access-tag--external">External</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Ransomware intelligence</small>
-                <strong>Ransomware.live</strong>
-                <span>Track ransomware groups, victims, and leak activity.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>ransomware.live</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="darkweb-resource">
-              <span class="tool-card__top">
-                <span class="tool-monogram">DW</span>
-                <span class="access-tag access-tag--external">External</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Dark-web intelligence reference</small>
-                <strong>DarkWeb Resource</strong>
-                <span>Reference indexed ransomware-gang intelligence and profiles.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>deepdarkcti-field-index</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="mitre-attack">
-              <span class="tool-card__top">
-                <span class="tool-monogram">AT</span>
-                <span class="access-tag access-tag--external">External</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Adversary tactics &amp; techniques</small>
-                <strong>MITRE ATT&amp;CK</strong>
-                <span>Explore adversary behavior across the ATT&amp;CK knowledge base.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>attack.mitre.org</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="mitre-d3fend">
-              <span class="tool-card__top">
-                <span class="tool-monogram">DF</span>
-                <span class="access-tag access-tag--external">External</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Defensive countermeasures</small>
-                <strong>MITRE D3FEND</strong>
-                <span>Map defensive techniques and countermeasures to observed threats.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>d3fend.mitre.org</code><b>Launch ↗</b>
-              </span>
-            </button>
-          </div>
-        </section>
-
-        <section
-          class="tool-section tool-section--vulnerability"
-          id="vulnerability-management"
-        >
-          <div class="section-heading">
-            <div class="section-index"><span>03</span><i></i></div>
-            <div>
-              <p class="section-kicker">Exposure &amp; remediation</p>
-              <h2>Vulnerability Management</h2>
-            </div>
-            <p class="section-description">
-              Prioritize software risk and move findings into an actionable remediation path.
-            </p>
-            <span class="section-count">06 tools</span>
-          </div>
-
-          <div class="tool-grid">
-            <button class="tool-card" type="button" data-app-id="patchmon">
-              <span class="tool-card__top">
-                <span class="tool-monogram">PM</span>
-                <span class="access-tag access-tag--internal">Internal</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Patch &amp; remediation operations</small>
-                <strong>PatchMon</strong>
-                <span>Track managed systems, patch posture, and remediation progress.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>172.16.5.5:3000</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="patchlens">
-              <span class="tool-card__top">
-                <span class="tool-monogram">PL</span>
-                <span class="access-tag access-tag--external">External</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Patch intelligence</small>
-                <strong>PatchLens.io</strong>
-                <span>Review November 2026 patch intelligence.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>patchlens.io</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="nvd">
-              <span class="tool-card__top">
-                <span class="tool-monogram">NV</span>
-                <span class="access-tag access-tag--external">External</span>
-              </span>
-              <span class="tool-card__body">
-                <small>CVE intelligence</small>
-                <strong>National Vulnerability Database</strong>
-                <span>Open the registered vulnerability record.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>nvd.nist.gov</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="msrc">
-              <span class="tool-card__top">
-                <span class="tool-monogram">MS</span>
-                <span class="access-tag access-tag--external">External</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Microsoft vulnerability guidance</small>
-                <strong>MSRC</strong>
-                <span>Browse Microsoft security update and vulnerability guidance.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>msrc.microsoft.com</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="suts-snyk">
-              <span class="tool-card__top">
-                <span class="tool-monogram">SK</span>
-                <span class="access-tag access-tag--cloud">Cloud</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Application security</small>
-                <strong>SUTS Snyk</strong>
-                <span>Open the approved application security project.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>app.snyk.io</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="manageengine">
-              <span class="tool-card__top">
-                <span class="tool-monogram">ME</span>
-                <span class="access-tag access-tag--internal">Internal</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Endpoint vulnerability management</small>
-                <strong>ManageEngine</strong>
-                <span>Manage endpoint agents, exposure, and remediation operations.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>172.16.5.51:8383</code><b>Launch ↗</b>
-              </span>
-            </button>
-          </div>
-        </section>
-
-        <section
-          class="tool-section tool-section--operations"
-          id="security-operations"
-        >
-          <div class="section-heading">
-            <div class="section-index"><span>04</span><i></i></div>
-            <div>
-              <p class="section-kicker">Detection &amp; response</p>
-              <h2>SIEM / CREM / SOAR</h2>
-            </div>
-            <p class="section-description">
-              Monitor security events, understand cyber exposure, and coordinate response workflows.
-            </p>
-            <span class="section-count">04 tools</span>
-          </div>
-
-          <div class="tool-grid">
-            <button class="tool-card" type="button" data-app-id="wazuh">
-              <span class="tool-card__top">
-                <span class="tool-monogram">WZ</span>
-                <span class="access-tag access-tag--internal">Internal</span>
-              </span>
-              <span class="tool-card__body">
-                <small>SIEM &amp; XDR</small>
-                <strong>Wazuh</strong>
-                <span>Review security events and endpoint telemetry.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>172.16.5.5</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button
-              class="tool-card"
-              type="button"
-              data-app-id="trendmicro-crem"
-            >
-              <span class="tool-card__top">
-                <span class="tool-monogram">TM</span>
-                <span class="access-tag access-tag--cloud">Cloud</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Cyber risk exposure</small>
-                <strong>TrendMicro CREM</strong>
-                <span>Access the exposure management dashboard.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>signin.v1.trendmicro.com</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="services-desk">
-              <span class="tool-card__top">
-                <span class="tool-monogram">SD</span>
-                <span class="access-tag access-tag--workspace">Workspace</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Response workflow</small>
-                <strong>Services Desk</strong>
-                <span>Open the operational request queue.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>servicedesk.swinburne.edu.my</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="fortigate-401f">
-              <span class="tool-card__top">
-                <span class="tool-monogram">FG</span>
-                <span class="access-tag access-tag--internal">Internal</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Network security gateway</small>
-                <strong>SUTS FortiGate 401F</strong>
-                <span>Open the firewall administration and security operations console.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>172.16.254.35:8843</code><b>Launch ↗</b>
-              </span>
-            </button>
-          </div>
-        </section>
-
-        <section class="tool-section tool-section--identity" id="identity-access-management">
-          <div class="section-heading">
-            <div class="section-index"><span>05</span><i></i></div>
-            <div>
-              <p class="section-kicker">Privilege &amp; attack paths</p>
-              <h2>Identity &amp; Access Management</h2>
-            </div>
-            <p class="section-description">
-              Review privileged access, role permissions, and identity attack paths across the environment.
-            </p>
-            <span class="section-count">03 tools</span>
-          </div>
-
-          <div class="tool-grid">
-            <button class="tool-card" type="button" data-app-id="bloodhound-ce">
-              <span class="tool-card__top">
-                <span class="tool-monogram">BH</span>
-                <span class="access-tag access-tag--internal">Internal</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Identity attack-path analysis</small>
-                <strong>BloodHound CE</strong>
-                <span>Explore identity relationships, privilege, and attack paths.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>172.16.30.144:8080</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="rbac-map">
-              <span class="tool-card__top">
-                <span class="tool-monogram">RM</span>
-                <span class="access-tag access-tag--external">External</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Identity &amp; access reference</small>
-                <strong>RBAC Map</strong>
-                <span>Reference Microsoft Entra role permissions.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>rbacmap.com</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="entra-id">
-              <span class="tool-card__top">
-                <span class="tool-monogram">EI</span>
-                <span class="access-tag access-tag--external">Cloud</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Microsoft identity administration</small>
-                <strong>Entra ID</strong>
-                <span>Manage identities, access, applications, and tenant security.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>entra.microsoft.com</code><b>Launch ↗</b>
-              </span>
-            </button>
-          </div>
-        </section>
-
-        <section class="tool-section tool-section--governance" id="governance">
-          <div class="section-heading">
-            <div class="section-index"><span>06</span><i></i></div>
-            <div>
-              <p class="section-kicker">Assurance &amp; controls</p>
-              <h2>OWASP &amp; GRC</h2>
-            </div>
-            <p class="section-description">
-              Connect security controls, risk, and compliance into one operational view.
-            </p>
-            <span class="section-count">03 tools</span>
-          </div>
-
-          <div class="tool-grid">
-            <button class="tool-card" type="button" data-app-id="ciso-assistant">
-              <span class="tool-card__top">
-                <span class="tool-monogram">CA</span>
-                <span class="access-tag access-tag--internal">Internal</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Governance, risk &amp; compliance</small>
-                <strong>CISO Assistant</strong>
-                <span>Review security analytics and assurance posture.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>172.16.5.244:8443</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="web-application-security">
-              <span class="tool-card__top">
-                <span class="tool-monogram">WA</span>
-                <span class="access-tag access-tag--workspace">Workspace</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Application security governance</small>
-                <strong>Web Application Security</strong>
-                <span>Open the NIST CSF web application asset-management folder.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>SharePoint / Web applications</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="nist-csf-maturity">
-              <span class="tool-card__top">
-                <span class="tool-monogram">CS</span>
-                <span class="access-tag access-tag--workspace">Workspace</span>
-              </span>
-              <span class="tool-card__body">
-                <small>GRC maturity assessment</small>
-                <strong>NIST CSF 2.0 Maturity Tool</strong>
-                <span>Open the 2026 Sarawak cybersecurity maturity workbook.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>SharePoint / XLSX</code><b>Launch ↗</b>
-              </span>
-            </button>
-          </div>
-        </section>
-
-        <section class="tool-section tool-section--cloud" id="cloud-drive">
-          <div class="section-heading">
-            <div class="section-index"><span>07</span><i></i></div>
-            <div>
-              <p class="section-kicker">Files &amp; collaboration</p>
-              <h2>Cloud Drive</h2>
-            </div>
-            <p class="section-description">
-              Open approved cloud storage and collaboration workspaces from the security console.
-            </p>
-            <span class="section-count">02 tools</span>
-          </div>
-
-          <div class="tool-grid">
-            <button class="tool-card" type="button" data-app-id="google-drive">
-              <span class="tool-card__top">
-                <span class="tool-monogram">GD</span>
-                <span class="access-tag access-tag--cloud">Cloud</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Cloud file workspace</small>
-                <strong>Google Drive</strong>
-                <span>Open My Drive for approved files and collaborative resources.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>drive.google.com</code><b>Launch ↗</b>
-              </span>
-            </button>
-
-            <button class="tool-card" type="button" data-app-id="proton-drive">
-              <span class="tool-card__top">
-                <span class="tool-monogram">PD</span>
-                <span class="access-tag access-tag--cloud">Cloud</span>
-              </span>
-              <span class="tool-card__body">
-                <small>Encrypted cloud storage</small>
-                <strong>Proton Drive</strong>
-                <span>Open the designated encrypted folder in Proton Drive.</span>
-              </span>
-              <span class="tool-card__footer">
-                <code>drive.proton.me</code><b>Launch ↗</b>
-              </span>
-            </button>
-          </div>
-        </section>
-
-        <footer class="site-footer">
-          <p><span>SEC//OPS</span> Unified Security Operations Console</p>
-          <p><span data-destination-count>28</span> approved destinations <i>•</i> Node 172.16.5.5</p>
-          <nav class="site-footer__links" aria-label="Footer links">
-            <a
-              href="http://172.16.30.144:8082/"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-footer-destination
-            >Python3 Directories</a>
-            <a href="#top">Return to top</a>
-          </nav>
-        </footer>
-
-        <noscript>
-          <p class="noscript-message">
-            JavaScript is required to launch applications and use the operator terminal.
-          </p>
-        </noscript>
+        </details>
+        <footer class="portal-footer" data-portal-footer></footer>
+        <noscript><p class="portal-section">Enable JavaScript to use live status, tool search, and interactive workspaces. <a href="/">Overview</a> · <a href="/tools.html">Tool directory</a> · <a href="/threat-intelligence.html">Threat intelligence</a> · <a href="/vulnerability-intelligence.html">Vulnerability intelligence</a> · <a href="/monthly-intelligence.html">Monthly intelligence</a></p></noscript>
       </main>
     </div>
   </body>

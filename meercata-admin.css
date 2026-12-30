@@ -1,0 +1,58 @@
+.meercata-admin { padding:24px; border:1px solid #365746; border-radius:9px; background:linear-gradient(135deg,#12251e,#101b22); }
+.meercata-admin .section-title { flex-wrap:wrap; gap:12px; }
+.meercata-admin p,.meercata-admin label { color:var(--text-soft); font:13px/1.8 var(--sans); }
+.meercata-endpoint { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:18px 0; }
+.meercata-endpoint code { min-width:0; overflow-wrap:anywhere; color:#b8d7c6; font:12px/1.8 var(--mono); }
+.meercata-register { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto; gap:14px; align-items:end; margin:22px 0; }
+.meercata-register label { display:grid; gap:8px; }
+.meercata-register input,.meercata-dialog input { width:100%; min-width:0; padding:11px 13px; border:1px solid var(--line-strong); border-radius:5px; background:#0b171d; color:var(--text); font:14px var(--mono); }
+.meercata-register input { min-height:43px; }
+.meercata-admin .admin-message { font-size:12px; }
+.meercata-sensors { display:grid; gap:12px; margin-top:20px; }
+.meercata-sensor { min-width:0; border:1px solid #334a40; border-radius:7px; padding:18px; background:#0d1a20; }
+.meercata-sensor:target { outline:2px solid #79dbaa; outline-offset:2px; scroll-margin-block:24px; }
+.meercata-sensor-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.meercata-sensor h3 { margin:0; font:500 15px/1.6 var(--sans); overflow-wrap:anywhere; }
+.meercata-access { color:#a3d9b9; font:11px var(--mono); }
+.meercata-sensor[data-enabled="false"] .meercata-access { color:#e4a8a5; }
+.meercata-sensor dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:16px 0; }
+.meercata-sensor dl > div { min-width:0; }
+.meercata-sensor dt { color:var(--text-faint); font:10px/1.8 var(--mono); }
+.meercata-sensor dd { margin:4px 0 0; overflow-wrap:anywhere; color:var(--text-soft); font:12px/1.8 var(--mono); }
+.meercata-admin .meercata-revoke { color:#eab1ac; border-color:#77504c; }
+.meercata-admin button:disabled { opacity:.5; cursor:wait; }
+.portal-page .meercata-dialog { width:min(650px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); padding:0; border:1px solid #446150; border-radius:9px; background:#101c23; color:var(--text); }
+.meercata-dialog::backdrop { background:#03090dcc; backdrop-filter:blur(4px); }
+.meercata-dialog-heading { display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:16px; padding:24px; border-bottom:1px solid var(--line); }
+.meercata-dialog h2 { margin:0; font:500 21px/1.5 var(--sans); }
+.meercata-dialog-body { padding:24px; }
+.meercata-dialog p,.meercata-dialog label { color:var(--text-soft); font:13px/1.9 var(--sans); overflow-wrap:anywhere; }
+.meercata-dialog label { display:grid; gap:8px; margin:18px 0; }
+.meercata-dialog .meercata-secret-note { padding:12px 14px; border:1px solid #71593b; border-radius:5px; background:#2b2419; color:#e6c590; }
+.meercata-dialog .admin-actions { margin-top:18px; }
+body:has(.meercata-dialog[open]) { overflow:hidden; }
+@media(max-width:1100px) { .meercata-register { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:700px) { .meercata-admin { padding:18px; }.meercata-register { grid-template-columns:minmax(0,1fr); }.meercata-sensor dl { grid-template-columns:minmax(0,1fr); gap:10px; }.meercata-dialog-heading,.meercata-dialog-body { padding:18px; } }
+
+.meercata-pair-intro { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin-top:22px; padding:18px; background:#102920; border:1px solid #346b54; border-radius:7px; }
+.meercata-pair-intro > div { flex:1 1 260px; }
+.meercata-pair-intro p { margin:4px 0 0; }
+.meercata-pair-fields { display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 2fr); gap:16px; }
+.meercata-pair-fields label { margin-bottom:0; }
+.meercata-dialog .meercata-pair-result { padding:12px 16px; background:#09191e; border-left:3px solid #648c99; }
+.meercata-dialog .meercata-pair-result[data-state="error"] { color:#ffb5aa; border-color:#e68472; }
+.meercata-dialog .meercata-pair-result[data-state="success"] { color:#97e7bf; border-color:#57d295; }
+.meercata-dialog button:disabled { opacity:.52; cursor:default; }
+.meercata-dialog input:read-only { color:#9dbbb0; }
+@media(max-width:580px) { .meercata-pair-fields { grid-template-columns:minmax(0,1fr); gap:0; } }
+
+.meercata-pair-intro[hidden] { display:none; }
+.meercata-manual { margin:16px 0 24px; }
+.meercata-manual summary { cursor:pointer; color:#afdbca; font:500 13px/1.8 var(--sans); }
+.meercata-inventory-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:20px; border-top:1px solid var(--line); }
+.meercata-inventory-head h3 { font:500 17px/1.5 var(--sans); margin:0; }
+.meercata-inventory-head .admin-actions { margin:0; }
+.meercata-admin .meercata-feedback { color:#97e7bf; overflow-wrap:anywhere; }
+.meercata-feedback:empty { display:none; }
+.meercata-admin .meercata-delete,.meercata-dialog .meercata-delete { color:#ffd4cc; border-color:#92504c; background:#3b1d20; }
+.meercata-admin .meercata-delete:hover,.meercata-dialog .meercata-delete:hover:enabled { background:#62292e; border-color:#df8782; color:#fff; }

@@ -3,7 +3,7 @@
 This Docker Compose stack publishes Apache Guacamole only on the loopback
 address at `127.0.0.1:8888`. PostgreSQL and `guacd` remain private to the
 Compose network. The SEC//OPS Nginx gateway exposes it at
-`https://kreczlyxt.local/guacamole/`.
+`https://secops.local/guacamole/`.
 No XRDP target is preselected; create one or more connections through the
 Guacamole administration interface after deployment.
 
@@ -46,5 +46,5 @@ docker compose down
 `docker compose down` preserves the database. Do not add `--volumes` unless the
 Guacamole database is intentionally being destroyed.
 
-After deployment, open `https://kreczlyxt.local/guacamole/` or use the embedded
+After deployment, open `https://secops.local/guacamole/` or use the embedded
 Guacamole remote-access workspace in SEC//OPS.

@@ -20,9 +20,39 @@ __pycache__/
 venv/
 
 # Generated backups, logs, and temporary files
+/backups/
+/.intel-cache/
+/tool-links.json
 secops-portal-backup-*.zip
 .secops-backup-*
 *.log
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Administrator password hash (local only)
+/.admin-auth.json
+.admin-auth-*.tmp
+
+# Provider API credentials (local only; excluded from project exports)
+/.provider-secrets.json
+.provider-secrets-*.tmp
+
+# Local assessment data, sensor credentials and received events
+/assessments/
+/.pytest_cache/
+api-secrets.json
+sensors.json
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.jsonl
+*.pcap
+*.pcapng
+*.zip
+*.crt
+*.gpg
+*.kdbx
+*.bak
+/SECOPS-Project-Guide.pdf

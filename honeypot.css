@@ -1,0 +1,336 @@
+.honeypot-page .page-heading { flex-wrap: wrap; gap: 20px; }
+.honeypot-phase { padding: 9px 13px; border: 1px solid #6b5839; border-radius: 5px; background: #252017; color: #d9bd90; font: 11px/1.7 var(--mono); }
+.honeypot-project { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); border: 1px solid #355346; border-radius: 9px; overflow: hidden; background: linear-gradient(125deg,#12251e,#101b22 70%); }
+.honeypot-project-copy { min-width: 0; padding: 30px; }
+.honeypot-mark { display: inline-flex; width: 54px; height: 54px; padding: 8px; margin-bottom: 20px; border: 1px solid #355b46; border-radius: 9px; background: #152f23; color: #8dd4ac; }
+.honeypot-mark svg { width: 100%; height: 100%; }
+.honeypot-project h2 { margin: 7px 0 15px; font: 500 29px/1.5 var(--sans); letter-spacing: -.025em; }
+.honeypot-project h2 span { color: #8fc3aa; font-size: 19px; margin-left: 5px; }
+.honeypot-project-copy > p:not(.page-eyebrow) { color: var(--text-soft); font: 14px/1.9 var(--sans); }
+.honeypot-project-copy .honeypot-project-note { margin-top: 20px; padding-top: 16px; border-top: 1px solid #2c4239; color: #93a9a0; font-size: 12px; }
+.honeypot-connection { min-width: 0; padding: 30px; border-left: 1px solid #30473c; background: #0a1517aa; }
+.honeypot-connection h3 { margin: 0 0 24px; font: 500 17px/1.8 var(--sans); }
+.honeypot-connection dl { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; font: 13px/1.8 var(--sans); }
+.honeypot-connection dt { color: var(--text-faint); }
+.honeypot-connection dd { margin: 0; color: #c5b69a; text-align: right; overflow-wrap: anywhere; }
+.honeypot-connection > p { margin-top: 24px; padding: 12px 14px; border: 1px solid #4c4637; border-radius: 5px; background: #211e17; color: #c9b99a; font: 12px/1.9 var(--sans); }
+.honeypot-page .section-title { flex-wrap: wrap; gap: 12px; }
+.honeypot-section-state { color: var(--text-faint); font: 11px/1.8 var(--mono); }
+.honeypot-flow-steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; margin: 20px 0 0; border: 1px solid var(--line-strong); border-radius: 7px; overflow: hidden; background: #101b21; }
+.honeypot-flow-steps li { min-width: 0; padding: 21px; border-right: 1px solid var(--line); }
+.honeypot-flow-steps li:last-child { border-right: 0; }
+.honeypot-step-number { color: #80b79b; font: 11px/1.8 var(--mono); }
+.honeypot-flow-steps h3 { margin: 15px 0 8px; font: 500 15px/1.7 var(--sans); }
+.honeypot-flow-steps p { margin: 0; color: var(--text-soft); font: 13px/1.8 var(--sans); }
+.honeypot-filters { display:flex; flex-wrap:wrap; align-items:end; gap:16px; margin:20px 0; }
+.honeypot-filters label { display:grid; gap:7px; color:var(--text-soft); font:13px var(--sans); }
+.honeypot-page button,.honeypot-page select { padding:10px 14px; border:1px solid var(--line-strong); border-radius:5px; background:#14252b; color:var(--text); font:13px var(--sans); }
+.honeypot-page button { cursor:pointer; }
+.honeypot-page button:disabled { opacity:.6; cursor:wait; }
+.honeypot-events { display:grid; gap:14px; margin-bottom:20px; }
+.honeypot-event { border:1px solid var(--line-strong); border-left:3px solid #629e91; border-radius:6px; padding:20px; background:#101a21; overflow-wrap:anywhere; }
+.honeypot-event[data-priority="1"] { border-left-color:#e58a86; }
+.honeypot-event[data-priority="2"] { border-left-color:#d9bd90; }
+.honeypot-event h3 { margin:10px 0; font:500 16px/1.6 var(--sans); }
+.honeypot-event p,.honeypot-event summary { color:var(--text-soft); font:13px/1.8 var(--sans); }
+.honeypot-event .honeypot-event-meta { color:var(--text-faint); font-size:12px; }
+.honeypot-event pre { white-space:pre-wrap; max-height:400px; overflow:auto; font:12px/1.6 var(--mono); padding:12px; background:#081215; }
+.honeypot-log-help { color:var(--text-faint); font:12px/1.8 var(--sans); }
+.honeypot-events.honeypot-log { display:block; max-height:480px; overflow:auto; border:1px solid var(--line-strong); border-radius:6px; background:#0c171d; scrollbar-gutter:stable; }
+.honeypot-log:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+.honeypot-log > p { padding:12px 16px; color:var(--text-soft); font:12px/1.8 var(--sans); }
+.honeypot-log-header,.honeypot-log .honeypot-log-summary { display:grid; grid-template-columns:14px 164px minmax(90px,120px) 64px minmax(180px,1fr) minmax(170px,210px); align-items:center; gap:12px; min-width:880px; padding:8px 12px; }
+.honeypot-log-header { position:sticky; top:0; z-index:1; padding-left:14px; background:#17262e; border-bottom:1px solid #324650; color:var(--text-faint); font:10px/1.6 var(--mono); }
+.honeypot-log .honeypot-log-row { padding:0; min-width:880px; border:0; border-left:2px solid #629e91; border-bottom:1px solid #22343d; border-radius:0; background:#0e1a21; overflow-wrap:normal; }
+.honeypot-log .honeypot-log-row:nth-child(odd) { background:#101e26; }
+.honeypot-log .honeypot-log-row:last-child { border-bottom:0; }
+.honeypot-log .honeypot-log-row[data-priority="1"],.honeypot-log .honeypot-log-row[data-health="critical"] { border-left-color:#e58a86; }
+.honeypot-log .honeypot-log-row[data-priority="2"] { border-left-color:#d9bd90; }
+.honeypot-log .honeypot-log-row[data-priority="3"] { border-left-color:#78acd0; }
+.honeypot-log .honeypot-log-summary { min-width:0; min-height:38px; cursor:pointer; list-style:none; color:var(--text-soft); font:11px/1.7 var(--mono); }
+.honeypot-log-summary::-webkit-details-marker { display:none; }
+.honeypot-log-summary > * { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.honeypot-log-summary:hover,.honeypot-log-row[open] > .honeypot-log-summary { background:#1a2c34; }
+.honeypot-log .honeypot-log-summary:focus-visible { outline-offset:-2px; }
+.honeypot-log-chevron { color:#8eafa1; font:18px/1 var(--sans); transition:transform .12s; }
+.honeypot-log-row[open] > summary .honeypot-log-chevron { transform:rotate(90deg); }
+.honeypot-log-time { color:#a2b8c4; }
+.honeypot-log-sensor,.honeypot-log-network { color:#89a4b2; }
+.honeypot-log-message { color:#d3dfe3; }
+.honeypot-log-level { justify-self:start; min-width:32px; padding:1px 6px; border:1px solid #416153; border-radius:3px; background:#1b3028; color:#a5d4b9; font-size:10px; text-align:center; }
+.honeypot-log-row[data-priority="1"] .honeypot-log-level,.honeypot-log-row[data-health="critical"] .honeypot-log-level { background:#38232b; border-color:#774450; color:#f1b5bb; }
+.honeypot-log-row[data-priority="2"] .honeypot-log-level { background:#342c1d; border-color:#715d39; color:#e9ca93; }
+.honeypot-log-row[data-priority="3"] .honeypot-log-level { background:#1c3040; border-color:#3c627e; color:#b5d6ed; }
+.honeypot-log-body { padding:16px 24px; border-top:1px solid #2c434d; background:#0b171e; overflow-wrap:anywhere; }
+.honeypot-log-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 24px; margin:0 0 16px; }
+.honeypot-log-fields > div { min-width:0; }
+.honeypot-log-fields dt { color:var(--text-faint); font:10px/1.7 var(--mono); }
+.honeypot-log-fields dd { margin:3px 0 0; color:var(--text-soft); font:12px/1.7 var(--mono); white-space:pre-wrap; }
+.honeypot-log .honeypot-log-evidence > summary { width:fit-content; cursor:pointer; color:#9cc6b4; font:11px/1.8 var(--mono); }
+.honeypot-log .honeypot-log-evidence pre { margin-bottom:0; max-height:260px; font-size:11px; }
+@media (max-width:700px) { .honeypot-log-header,.honeypot-log .honeypot-log-summary { grid-template-columns:14px 132px 54px minmax(190px,1fr); gap:8px; padding:8px 10px; }.honeypot-log-header,.honeypot-log .honeypot-log-row { min-width:440px; }.honeypot-log .honeypot-log-summary { min-height:44px; }.honeypot-log-summary .honeypot-log-sensor,.honeypot-log-summary .honeypot-log-network,.honeypot-log-header .honeypot-log-sensor,.honeypot-log-header .honeypot-log-network { display:none; }.honeypot-log-fields { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 18px; }.honeypot-log-body { padding:14px 16px; } }
+@media (prefers-reduced-motion:reduce) { .honeypot-log-chevron { transition:none; } }
+@media (max-width:1100px) { .honeypot-project { grid-template-columns: minmax(0,1fr); } .honeypot-connection { border-left: 0; border-top: 1px solid #30473c; } .honeypot-flow-steps { grid-template-columns: repeat(2,minmax(0,1fr)); } .honeypot-flow-steps li:nth-child(2) { border-right: 0; } .honeypot-flow-steps li:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+@media (max-width:620px) { .honeypot-project-copy, .honeypot-connection { padding: 22px 18px; } .honeypot-project h2 { font-size: 25px; } .honeypot-project h2 span { font-size: 17px; } .honeypot-connection dl { font-size: 12px; gap: 14px; } .honeypot-flow-steps { grid-template-columns: minmax(0,1fr); } .honeypot-flow-steps li { padding: 19px; border-right: 0; border-bottom: 1px solid var(--line); } .honeypot-flow-steps li:last-child { border-bottom: 0; } }
+
+/* Capture counters refresh independently of alert history. */
+.capture-report { --rate: #aebdcb; margin-bottom: 16px; padding: 16px 18px; border: 1px solid #30404b; border-left: 3px solid var(--rate); border-radius: 6px; background: #0b141b; }
+:is(.capture-report,.sensor-node)[data-state="healthy"] { --rate: #7edab1; }
+:is(.capture-report,.sensor-node)[data-state="warning"], :is(.capture-report,.sensor-node)[data-state="stale"] { --rate: #efbc6b; }
+:is(.capture-report,.sensor-node)[data-state="critical"], :is(.capture-report,.sensor-node)[data-state="offline"] { --rate: #ff8e89; }
+.capture-head,.capture-detail { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between; }
+.capture-head, .capture-metrics span { font: 11px/1.6 var(--mono); letter-spacing: .055em; text-transform: uppercase; color: #aabec9; }
+.capture-state { display: inline-flex; gap: 7px; align-items: center; color: var(--rate); font-weight: 600; }
+.capture-state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.capture-metrics { display: flex; flex-wrap: wrap; gap: 12px 8%; margin: 14px 0; align-items: end; font: 18px/1.45 var(--mono); color: #dfe9ed; font-variant-numeric: tabular-nums; }
+.capture-metrics > div { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.capture-value { color: var(--rate); font: 500 clamp(25px, 3vw, 37px)/1.25 var(--mono); letter-spacing: -.04em; margin-right: auto; }
+.capture-detail { font: 12px/1.65 var(--sans); color: #abc0cd; border-top: 1px solid #263642; padding-top: 11px; }
+@media (max-width: 540px) { .capture-value { flex-basis: 100%; } .capture-report { padding: 14px; } }
+
+/* Logical sensor map. The diagram uses the available panel width, including beside the sidebar. */
+.sensor-topology { --rate: #a5b3c2; container: sensor-map / inline-size; }
+@media (min-width: 901px) {
+  .honeypot-page .sensor-topology { width: min(1760px, calc(100% - 48px)); }
+}
+#sensors-title { scroll-margin-top: 28px; }
+.topology-summary { font: 12px/1.5 var(--mono); color: #a3bdc3; }
+.topology-panel { border: 1px solid #30424e; border-radius: 9px; overflow: hidden; background: #0d161d; }
+.topology-bar,.topology-key { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 13px 20px; color: #a8bac5; font: 12px/1.55 var(--sans); }
+.topology-bar { border-bottom: 1px solid var(--line); }
+.topology-tools,.topology-zoom { display: flex; align-items: center; }
+.topology-tools { margin-left: auto; gap: 8px; flex-wrap: wrap; max-width: 100%; }
+.topology-tools button,.topology-tools select {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px;
+  padding: 0 11px; border-color: #344c58; border-radius: 6px; background: #12212a;
+  color: #c6d9df; font: 500 12px var(--sans); white-space: nowrap;
+}
+.topology-tools select { max-width: 146px; padding-inline: 8px; cursor: pointer; }
+.topology-tools select[hidden] { display: none; }
+.topology-tools button:not(:disabled):hover,.topology-tools select:hover { background: #203842; border-color: #5f8895; color: #efffff; }
+.topology-tools button:disabled { cursor: default; opacity: .48; }
+.topology-tools button:focus-visible,.topology-tools select:focus-visible { outline: 2px solid #9ddafa; outline-offset: 2px; }
+.topology-panel .topology-tools svg { width: 16px; height: 16px; flex: none; }
+.topology-zoom { border: 1px solid #344c58; border-radius: 6px; background: #0a151d; }
+.topology-zoom button { padding: 0; width: 34px; height: 34px; border: none; border-radius: 5px; background: transparent; }
+.topology-zoom [data-receiver-zoom-reset] { width: 56px; color: #a6ebd0; font: 500 12px var(--mono); }
+.topology-tools .is-fitting,.topology-tools [data-receiver-expand] { color: #a6ebd0; border-color: #345a50; background: #112b25; }
+[data-receiver-expand][aria-expanded="true"] path:first-child,
+[data-receiver-expand][aria-expanded="false"] path:last-child { display: none; }
+.map-instructions { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.topology-viewport {
+  container-type: size; display: flex; position: relative; height: clamp(480px, 63dvh, 840px);
+  overflow: auto; overflow-anchor: none; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: #547380 transparent;
+  background: radial-gradient(ellipse at center, #1d443b36, transparent 65%),
+              radial-gradient(circle, #2c3a448c .9px, transparent 1px) center / 18px 18px, #0b131a;
+}
+.topology-viewport:focus-visible { outline: 2px solid #83bea8; outline-offset: -2px; }
+.topology-viewport[data-scrollable] { cursor: grab; }
+.topology-panel .sensor-node.is-located { border-color: #82d9bb; box-shadow: 0 0 0 3px #82d9bb47; }
+.topology-viewport.is-panning { cursor: grabbing; user-select: none; }
+.topology-space { flex: none; margin: auto; overflow: clip; }
+.topology-expanded {
+  container: sensor-map / inline-size; position: fixed; margin: auto; border: 0; padding: 0;
+  max-width: none; max-height: none; width: 100%; height: 100dvh; background: #0b131a; color: var(--text);
+}
+.topology-expanded .topology-panel { height: 100%; display: flex; flex-direction: column; border: 0; border-radius: 0; }
+.topology-expanded .topology-viewport { flex: 1; min-height: 150px; }
+.topology-expanded .topology-bar,.topology-expanded .topology-key { flex: none; }
+body:has(.topology-expanded[open]) { overflow: hidden; }
+@container sensor-map (max-width: 1200px) {
+  .topology-bar:has(select:not([hidden])) #topology-hint { display: none; }
+}
+@container sensor-map (max-width: 965px) {
+  #topology-hint { display: none; }
+}
+@container sensor-map (max-width: 790px) {
+  .topology-tools > button span { display: none; }
+  .topology-tools > button { width: 36px; padding: 0; }
+}
+@container sensor-map (max-width: 620px) {
+  .topology-tools { gap: 6px; }
+  .topology-tools select { max-width: 125px; }
+  .topology-viewport { height: clamp(408px, 60dvh, 680px); }
+}
+@container sensor-map (max-width: 465px) {
+  .topology-tools { margin: 0; width: 100%; justify-content: space-between; }
+  .topology-tools select { flex-basis: 100%; max-width: 100%; }
+}
+@media (max-height: 450px) {
+  .topology-expanded .topology-key { display: none; }
+  .topology-expanded .topology-panel { overflow-y: auto; }
+}
+.topology-label,.topology-key span { display: inline-flex; align-items: center; gap: 9px; }
+.topology-label { color: #bbd6ce; text-transform: uppercase; font: 11px/1.5 var(--mono); letter-spacing: .09em; }
+.topology-panel svg:not(.topology-links) { display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; width: 20px; height: 20px; }
+.topology-panel .topology-label svg { width: 16px; height: 16px; color: #83bea8; }
+.topology-canvas {
+  --external: #7395ad;
+  --report: #6fbda7;
+  --silent: #708291;
+  display: flex; align-items: center; justify-content: space-between; position: relative; isolation: isolate;
+  width: var(--map-width, 100cqw); min-height: 100cqh; padding: 48px clamp(15px, 4cqw, 68px);
+  transform-origin: top left; overflow: clip;
+}
+.topology-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; fill: none; stroke-width: 1.5; }
+.external-link { stroke: var(--external); stroke-dasharray: 6 5; }
+.report-link { stroke: var(--report); }
+.silent-link { stroke: var(--silent); stroke-dasharray: 1 5; stroke-linecap: round; }
+.network-endpoint { flex: 0 0 clamp(116px, 17cqw, 192px); display: flex; align-items: center; flex-direction: column; text-align: center; min-width: 0; position: relative; }
+.endpoint-symbol,.sensor-symbol { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #3d657e; color: #94c6e4; background: #112433; box-shadow: 0 0 0 5px #182e3c77; }
+.receiver-endpoint .endpoint-symbol { border-color: #376956; color: #9adebf; background: #102820; box-shadow: 0 0 0 5px #1b403358; }
+.network-endpoint strong { margin: 12px 0 4px; max-width: 100%; font: 500 13px/1.4 var(--sans); color: #dbe6eb; }
+.network-endpoint small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #95aab9; font: 11px/1.4 var(--mono); }
+.honeypot-page button.network-endpoint { appearance: none; padding: 0; margin-top: 50px; border: 0; border-radius: 6px; background: none; }
+.receiver-endpoint:is(:hover,:focus-visible) .endpoint-symbol { background: #1d4836; border-color: #83d9af; }
+.receiver-endpoint:is(:hover,:focus-visible) strong { text-decoration: underline; text-underline-offset: 3px; }
+.external-endpoint:is(:hover,:focus-visible) .endpoint-symbol { border-color: #90cbed; background: #1a3a50; }
+.external-endpoint:is(:hover,:focus-visible) strong { color: #c7ecff; text-decoration: underline; text-underline-offset: 3px; }
+.topology-canvas button:focus-visible,.network-selector select:focus-visible { outline: 2px solid #9ddafa; outline-offset: 5px; }
+.external-endpoint small { color: #90c6e2; }
+.external-endpoint small::after { content: ' ›'; }
+.topology-sensors { flex: 0 0 clamp(232px, 31cqw, 295px); min-width: 0; display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; padding: 7px; pointer-events: none; }
+.honeypot-page .topology-canvas button {
+  position: relative; pointer-events: auto; cursor: grab; user-select: none;
+  touch-action: none; -webkit-touch-callout: none;
+}
+.topology-canvas button:is(:focus,:hover) { z-index: 2; }
+.honeypot-page .topology-canvas button.is-moving { cursor: grabbing; z-index: 3; }
+.topology-canvas .is-moving .endpoint-symbol,.topology-canvas .sensor-node.is-moving { box-shadow: 0 0 0 3px #82d9bb55, 0 10px 24px #03090dbb; }
+.topology-canvas:has(.is-moving) { cursor: grabbing; }
+.honeypot-page .sensor-node {
+  display: flex; align-items: center; gap: 11px; min-width: 0; width: 100%; padding: 13px 14px;
+  text-align: left; border-radius: 8px; background: #111f28; color: var(--text);
+  border: 1px solid #3f5360; box-shadow: 0 3px 10px #050b0f38;
+}
+.honeypot-page .sensor-node:is(:hover,:focus-visible) { border-color: var(--rate); background: #172b35; }
+.sensor-node .sensor-symbol { width: 34px; height: 34px; border: 1px solid #3b5660; color: var(--rate); box-shadow: none; background: #0c171e; border-radius: 8px; position: relative; }
+.sensor-symbol::after { content: ''; background: currentColor; position: absolute; bottom: -3px; right: -3px; width: 8px; height: 8px; border-radius: 50%; border: 2px solid #111f28; }
+.sensor-copy { flex: 1; display: grid; min-width: 0; gap: 5px; }
+.sensor-identity,.sensor-reading { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; min-width: 0; }
+.sensor-identity strong { font: 600 14px/1.4 var(--sans); overflow-wrap: anywhere; min-width: 0; }
+.sensor-interface { color: #a5b7c3; font: 11px/1.4 var(--mono); overflow-wrap: anywhere; }
+.sensor-ip { color: #9cd6f1; font: 12px/1.4 var(--mono); overflow-wrap: anywhere; }
+.sensor-ip:empty { display: none; }
+.sensor-reading { color: var(--rate); font: 12px/1.4 var(--sans); }
+.sensor-rate { color: #bdd1d9; font: 11px/1.45 var(--mono); }
+.sensor-rate:empty { display: none; }
+.topology-key { border-top: 1px solid var(--line); font-size: 11px; }
+.topology-key span:not(.topology-timing)::before { content: ''; width: 23px; border-top: 2px dashed #7395ad; }
+.topology-key span:nth-child(2)::before { border-top: 2px solid #6fbda7; }
+.topology-key span:nth-child(3)::before { border-top: 2px dotted #8495a1; }
+.topology-timing { margin-left: auto; }
+/* Group larger inventories into rows, with space for one track on each side. */
+@container sensor-map (min-width: 855px) {
+  .topology-canvas.many-sensors { padding: 36px 14px; gap: 30px; }
+  .many-sensors .network-endpoint { flex-basis: 116px; }
+  .many-sensors .topology-sensors {
+    --routing: rows;
+    flex: 1; grid-template-columns: repeat(auto-fit,minmax(236px,1fr)); gap: 30px 32px;
+  }
+  .many-sensors .sensor-node { height: 100%; }
+}
+@container sensor-map (max-width: 655px) {
+  .topology-canvas { flex-direction: column; gap: 32px; padding: 32px 0; }
+  .honeypot-page button.network-endpoint { margin-top: 0; }
+  .network-endpoint { flex: none; display: grid; grid-template-columns: 36px minmax(0,1fr); text-align: left; gap: 2px 11px; width: min(175px, calc(100% - 82px)); }
+  .endpoint-symbol { grid-row: span 2; width: 34px; height: 34px; }
+  .network-endpoint strong { margin: 0; }
+  .network-endpoint strong { font-size: 12px; overflow-wrap: anywhere; }
+  .network-endpoint small { font-size: 10.5px; }
+  .receiver-endpoint { grid-template-columns: minmax(0,1fr) 36px; text-align: right; }
+  .receiver-endpoint .endpoint-symbol { grid-column: 2; grid-row: 1 / span 2; }
+  .topology-sensors { flex: none; width: min(294px, calc(100% - 48px)); gap: 18px; }
+  /* Use the width of a phone in Fit mode instead of shrinking one long column. */
+  .topology-canvas.overview { width: 812px; }
+  .overview .topology-sensors {
+    --routing: rows;
+    width: calc(100% - 64px); grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px 32px;
+  }
+  .overview .sensor-node { height: 100%; }
+  .overview .external-endpoint { align-self: flex-start; margin-left: 40px; }
+  .overview .receiver-endpoint { align-self: flex-end; margin-right: 40px; }
+  .topology-bar,.topology-key { padding: 12px 14px; gap: 6px 13px; }
+  .topology-timing { margin-left: 0; flex-basis: 100%; }
+  .honeypot-page .sensor-node { padding: 11px; gap: 9px; }
+  .sensor-identity,.sensor-reading { column-gap: 6px; }
+}
+.honeypot-page:has(.sensor-inspector[open]) { overflow: hidden; }
+.honeypot-page .sensor-inspector { width: min(520px, calc(100vw - 24px)); }
+.sensor-inspector h2 { margin: 0; color: var(--text); font: 500 22px/1.4 var(--sans); overflow-wrap: anywhere; }
+.sensor-inspector .intel-dialog__heading { border-bottom: 1px solid var(--line); }
+.sensor-inspector .intel-dialog__body { padding-top: 20px; }
+.inspector-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 16px 0 4px; }
+.inspector-actions .portal-button { padding: 9px 12px; min-height: 38px; text-decoration: none; }
+.sensor-details { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 0 16px; margin: 0; font: 13px/1.6 var(--sans); }
+.sensor-details :is(dt,dd) { padding: 8px 0; margin: 0; overflow-wrap: anywhere; }
+.sensor-details dt { color: #a7b9c4; }
+.sensor-details dd { color: #d6e3ea; text-align: right; }
+.sensor-explainer { border-top: 1px solid var(--line); margin: 12px 0 0; padding-top: 14px; color: #98aeba; font: 12px/1.65 var(--sans); }
+.network-selector { display: flex; align-items: center; gap: 18px; color: #b4c8d3; font: 13px/1.5 var(--sans); }
+.network-selector select { min-width: 0; flex: 1; padding: 8px 10px; border-radius: 5px; background: #0c171e; color: #e1ecf1; border: 1px solid #405660; font: 13px/1.6 var(--mono); text-overflow: ellipsis; }
+.network-overview { margin: 16px 0 12px; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 5px 12px; padding: 12px 14px; background: #0b151d; border: 1px solid #2e434f; border-radius: 6px; color: #aabad0; font: 12px/1.5 var(--sans); }
+.network-overview strong { font-size: 13px; font-weight: 500; color: #c6d8e3; }
+.network-overview strong[data-link="up"] { color: #81deb5; }
+.network-overview strong[data-link="down"] { color: #ff958c; }
+.sensor-details code { display: block; font: 13px/1.75 var(--mono); color: #deecf5; }
+.network-inspector .sensor-details dd:first-of-type code { color: #9cd6f1; }
+@media (max-width: 470px) {
+  .sensor-inspector .intel-dialog__heading,.sensor-inspector .intel-dialog__body { padding: 14px; }
+  .sensor-details { grid-template-columns: minmax(0,1fr); }
+  .sensor-details dt { padding-bottom: 0; font-size: 12px; }
+  .sensor-details dd { text-align: left; padding-top: 2px; }
+}
+
+.collection-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.honeypot-page .collection-actions [data-receiver-card-manage] { color: #a8efd0; background: #163427; border-color: #386d55; }
+.honeypot-page .collection-actions [data-receiver-card-manage]:hover { border-color: #81d5ad; }
+.collection-actions a { font: 13px/1.6 var(--sans); }
+
+/* Keep the shortcut attached to the sensor without making it a drag handle. */
+.sensor-movable { position: relative; min-width: 0; isolation: isolate; }
+.sensor-movable:is(:focus-within,:hover) { z-index: 2; }
+.sensor-movable:has(.is-moving) { z-index: 3; }
+.honeypot-page .sensor-movable .sensor-node { padding-right: 48px; }
+.honeypot-page .topology-canvas .sensor-manage {
+  position: absolute; z-index: 4; right: 8px; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
+  color: #a5c7c6; border: 1px solid #364f58; border-radius: 7px; background: #101b23;
+  cursor: pointer; touch-action: manipulation;
+}
+.honeypot-page .sensor-manage:is(:hover,:focus-visible) { color: #9ae7c1; background: #193c32; border-color: #72bf9d; }
+
+.honeypot-page .sensor-manager { width: min(900px, calc(100vw - 24px)); }
+.honeypot-page .sensor-manager[data-single] { width: min(680px, calc(100vw - 24px)); }
+.sensor-manager [data-receiver-manager-status] { font: 14px/1.6 var(--sans); color: var(--text-soft); }
+.sensor-manager [data-receiver-manager-status]:empty { display: none; }
+.sensor-manager .meercata-admin { width: 100%; margin: 0; padding: 0; border: 0; background: transparent; }
+.sensor-manager .meercata-register { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.sensor-manager .meercata-admin .section-title > div { display: none; }
+.sensor-manager .meercata-admin .section-title { margin: 0 0 8px; }
+.sensor-manager .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.sensor-manager .admin-badge { color: #a3e7be; font: 12px/1.6 var(--mono); }
+.sensor-manager .admin-message { overflow-wrap: anywhere; }
+.sensor-manager .admin-message[data-state="error"],.sensor-manager [data-meercata-dialog-message] { color: #ffb5aa; }
+.sensor-manager .meercata-sensor dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.sensor-manager .meercata-sensor .admin-actions { align-items: stretch; border-top: 1px solid var(--line); padding-top: 16px; }
+.sensor-manager .meercata-sensor .portal-button { min-height: 38px; padding: 9px 12px; }
+.sensor-manager .portal-button--primary:not(.meercata-delete) { color: #092015; background: #79dbaa; border-color: #79dbaa; }
+.sensor-manager .portal-button--primary:not(.meercata-delete):hover:enabled { background: #9ae7c1; }
+.sensor-manager .meercata-sensor .admin-actions + .admin-actions { margin-top: 16px; justify-content: flex-end; }
+.sensor-manager button:disabled { cursor: default; }
+.sensor-manager[data-single] .meercata-admin { display: flex; flex-direction: column; gap: 12px; }
+.sensor-manager[data-single] .meercata-admin > :is(.section-title,.meercata-endpoint,.meercata-pair-intro,.meercata-manual,p:not([role="status"])),
+.sensor-manager[data-single] .admin-message[data-state="ready"][data-loaded],
+.sensor-manager[data-single] .meercata-inventory-head h3 { display: none; }
+.sensor-manager[data-single] .meercata-inventory-head { order: 1; justify-content: flex-end; border: 0; padding: 0; }
+.sensor-manager[data-single] .meercata-sensors { margin: 0; }
+.sensor-manager[data-single] .meercata-sensor-head h3 { font-size: 18px; }
+.sensor-manager[data-single] .meercata-feedback { margin: 0; }
+.sensor-manager[data-single] [data-meercata-refresh] { background: transparent; color: #a8d6cb; border: 0; font-size: 12px; min-height: 32px; padding: 6px; }
+.sensor-manager[data-single] [data-meercata-refresh]:hover { text-decoration: underline; }
+@media (max-width: 560px) {
+  .sensor-manager .meercata-sensor { padding: 14px; }
+  .sensor-manager .meercata-register,.sensor-manager .meercata-sensor dl { grid-template-columns: minmax(0,1fr); }
+  .sensor-manager .meercata-sensor .portal-button { flex: 1 1 128px; white-space: normal; }
+}

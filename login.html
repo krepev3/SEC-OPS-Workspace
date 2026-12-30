@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Sign in | SEC//OPS</title>
+  <link rel="stylesheet" href="/styles.css?v=20261211-organization" />
+  <link rel="stylesheet" href="/login.css?v=20261222-login" />
+  <script src="/login.js?v=20261222-login" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <div class="login-brand" aria-label="SEC//OPS"><span class="login-mark" aria-hidden="true">S<span>_</span></span><div><strong>SEC//OPS</strong><span>Security operations workspace</span></div></div>
+    <section class="login-panel" aria-labelledby="login-title">
+      <p class="login-eyebrow"><span aria-hidden="true">●</span> Workspace access</p>
+      <h1 id="login-title">Sign in to SEC//OPS</h1>
+      <p class="login-intro">Access your dashboard, intelligence and monitoring tools.</p>
+      <form data-login-form>
+        <input type="hidden" name="username" value="administrator" autocomplete="username" />
+        <label for="login-password">Administrator password</label>
+        <div class="login-password-field"><input id="login-password" name="password" type="password" minlength="12" maxlength="128" required autocomplete="current-password" aria-describedby="login-status" data-login-password /><button type="button" aria-label="Show password" aria-pressed="false" data-login-reveal>Show</button></div>
+        <p class="login-status" id="login-status" role="status" aria-live="polite" data-login-status>Checking sign-in availability…</p>
+        <button class="login-submit" type="submit" disabled data-login-submit>Sign in <span aria-hidden="true">→</span></button>
+        <button class="login-retry" type="button" hidden data-login-retry>Check connection again</button>
+      </form>
+      <p class="login-help">Use your existing SEC//OPS administrator password. Contact the host administrator if you need access.</p>
+      <noscript><p class="login-help">Enable JavaScript to sign in. Dashboard access still requires a valid server session.</p></noscript>
+    </section>
+    <p class="login-footer">Authenticated access · Sessions expire after 30 minutes</p>
+  </main>
+</body>
+</html>
